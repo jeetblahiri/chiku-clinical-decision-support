@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying paper if you use this software."
 title: "Foundation Models in Clinical Decision Support for Suspected Epilepsy: A Fast, Lightweight and Interpretable System"
 type: software
+license: MIT
 repository-code: "https://github.com/jeetblahiri/chiku-clinical-decision-support"
 authors:
   - family-names: Lahiri

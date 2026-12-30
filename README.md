@@ -89,3 +89,7 @@ Recordings and clinical records are not included and cannot be shared here. Neve
 ## Citation
 
 See [CITATION.cff](CITATION.cff). The encoder is described in *Beyond scaling: how architecture, training dynamics, and readout shape EEG foundation models*, arXiv:2612.42653.
+
+## License
+
+The code and the trained models are released under the [MIT License](LICENSE). The license does not make the tool suitable for clinical use: it is for research only.
