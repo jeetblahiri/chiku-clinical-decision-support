@@ -1,0 +1,107 @@
+features (1061, 10, 19) nan 0
+col_0                     IHBAS  MAX
+row_0                               
+Fainting (syncope)            8   26
+Focal, left                  46   28
+Focal, right                 29   18
+Focal, side not given        50    5
+Generalised tonic-clonic    340  216
+Myoclonic (JME)              53   13
+Psychogenic                  98   71
+TIA or metabolic              0   17
+other                        29   11
+
+All epilepsy v all mimickers  n 822 v 236
+   total power                                mean +0.50 SD, strongest T7 +0.63, 19/19 sites
+   theta                                      mean +0.42 SD, strongest O2 +0.54, 19/19 sites
+   alpha                                      mean -0.19 SD, strongest O2 -0.28, 6/19 sites
+   beta                                       mean -0.23 SD, strongest T8 -0.38, 14/19 sites
+   slowing (theta + delta over alpha + beta)  mean +0.26 SD, strongest O2 +0.37, 19/19 sites
+   main rhythm frequency                      mean -0.37 SD, strongest Fp1 -0.44, 19/19 sites
+   theta synchrony                            mean +0.34 SD, strongest F4 +0.41, 19/19 sites
+   alpha synchrony                            mean -0.23 SD, strongest Fp1 -0.29, 15/19 sites
+   steadiness over time                       mean -0.10 SD, strongest T7 -0.28, 8/19 sites
+
+  drug-free only  n 205 v 140
+   total power                                mean +0.62 SD, strongest F4 +0.75, 19/19 sites
+   theta                                      mean +0.37 SD, strongest Fp1 +0.49, 18/19 sites
+   alpha                                      mean -0.22 SD, strongest P8 -0.32, 3/19 sites
+   beta                                       mean -0.25 SD, strongest T7 -0.42, 7/19 sites
+   slowing (theta + delta over alpha + beta)  mean +0.27 SD, strongest P7 +0.41, 8/19 sites
+   main rhythm frequency                      mean -0.33 SD, strongest P7 -0.43, 15/19 sites
+   theta synchrony                            mean +0.34 SD, strongest F4 +0.48, 17/19 sites
+   alpha synchrony                            mean -0.21 SD, strongest T8 -0.31, 2/19 sites
+
+  epilepsy without discharges  n 293 v 236
+   total power                                mean +0.28 SD, strongest C3 +0.42, 15/19 sites
+   theta                                      mean +0.23 SD, strongest O2 +0.35, 11/19 sites
+   main rhythm frequency                      mean -0.14 SD, strongest Fp1 -0.23, 1/19 sites
+   alpha synchrony                            mean -0.23 SD, strongest F7 -0.32, 11/19 sites
+
+Generalised tonic-clonic v all mimickers  n 556 v 236
+   total power                                mean +0.52 SD, strongest T7 +0.65, 19/19 sites
+   theta                                      mean +0.43 SD, strongest O2 +0.54, 19/19 sites
+   alpha                                      mean -0.16 SD, strongest P8 -0.25, 4/19 sites
+   beta                                       mean -0.22 SD, strongest T8 -0.36, 12/19 sites
+   slowing (theta + delta over alpha + beta)  mean +0.23 SD, strongest P8 +0.34, 15/19 sites
+   main rhythm frequency                      mean -0.36 SD, strongest P8 -0.43, 19/19 sites
+   theta synchrony                            mean +0.36 SD, strongest F3 +0.45, 19/19 sites
+   alpha synchrony                            mean -0.23 SD, strongest Fp1 -0.28, 15/19 sites
+   steadiness over time                       mean -0.07 SD, strongest T7 -0.26, 4/19 sites
+
+Myoclonic (JME) v all mimickers  n 66 v 236
+   total power                                mean +0.56 SD, strongest Fz +0.75, 17/19 sites
+   theta                                      mean +0.48 SD, strongest Fp1 +0.62, 17/19 sites
+   slowing (theta + delta over alpha + beta)  mean +0.17 SD, strongest P7 +0.37, 1/19 sites
+   main rhythm frequency                      mean -0.43 SD, strongest O2 -0.57, 15/19 sites
+   theta synchrony                            mean +0.50 SD, strongest F4 +0.68, 17/19 sites
+   steadiness over time                       mean -0.34 SD, strongest Fp1 -0.61, 8/19 sites
+
+Focal, left v all mimickers  n 74 v 236
+   total power                                mean +0.56 SD, strongest F4 +0.76, 17/19 sites
+   delta                                      mean +0.15 SD, strongest O2 +0.38, 1/19 sites
+   theta                                      mean +0.64 SD, strongest Fp1 +0.75, 19/19 sites
+   alpha                                      mean -0.33 SD, strongest O2 -0.48, 8/19 sites
+   beta                                       mean -0.39 SD, strongest T8 -0.66, 13/19 sites
+   slowing (theta + delta over alpha + beta)  mean +0.47 SD, strongest P7 +0.62, 18/19 sites
+   main rhythm frequency                      mean -0.55 SD, strongest Fp1 -0.66, 19/19 sites
+   theta synchrony                            mean +0.45 SD, strongest F4 +0.64, 16/19 sites
+   alpha synchrony                            mean -0.30 SD, strongest C3 -0.41, 6/19 sites
+   steadiness over time                       mean -0.21 SD, strongest Pz -0.45, 5/19 sites
+
+Focal, right v all mimickers  n 47 v 236
+   total power                                mean +0.49 SD, strongest C3 +0.73, 12/19 sites
+   theta                                      mean +0.48 SD, strongest F3 +0.57, 15/19 sites
+   beta                                       mean -0.49 SD, strongest T8 -0.74, 17/19 sites
+   slowing (theta + delta over alpha + beta)  mean +0.41 SD, strongest Fp2 +0.53, 11/19 sites
+   main rhythm frequency                      mean -0.44 SD, strongest Fp2 -0.61, 13/19 sites
+
+Psychogenic v other mimickers  n 169 v 67
+
+Fainting (syncope) v other mimickers  n 34 v 202
+
+TIA or metabolic v other mimickers  n 17 v 219
+
+Focal (all) v generalised  n 176 v 556
+
+Focal left v focal right  n 74 v 47
+   steadiness over time                       mean -0.30 SD, strongest T8 -0.52, 2/19 sites
+
+JME v other generalised  n 66 v 556
+   beta                                       mean +0.20 SD, strongest Cz +0.36, 1/19 sites
+   steadiness over time                       mean -0.20 SD, strongest O2 -0.33, 1/19 sites
+
+what Chiku's score follows inside each group (rank correlation, sites averaged)
+   total power                                epi IHBAS +0.73  epi MAX +0.71  mim IHBAS +0.61  mim MAX +0.43
+   delta                                      epi IHBAS +0.11  epi MAX +0.10  mim IHBAS -0.13  mim MAX +0.00
+   theta                                      epi IHBAS +0.56  epi MAX +0.54  mim IHBAS +0.16  mim MAX +0.31
+   alpha                                      epi IHBAS -0.22  epi MAX -0.18  mim IHBAS +0.13  mim MAX -0.02
+   beta                                       epi IHBAS -0.48  epi MAX -0.47  mim IHBAS -0.23  mim MAX -0.38
+   slowing (theta + delta over alpha + beta)  epi IHBAS +0.40  epi MAX +0.34  mim IHBAS -0.03  mim MAX +0.20
+   main rhythm frequency                      epi IHBAS -0.51  epi MAX -0.46  mim IHBAS -0.09  mim MAX -0.27
+   theta synchrony                            epi IHBAS +0.51  epi MAX +0.44  mim IHBAS +0.33  mim MAX +0.35
+   alpha synchrony                            epi IHBAS -0.05  epi MAX -0.05  mim IHBAS +0.08  mim MAX +0.03
+   steadiness over time                       epi IHBAS -0.05  epi MAX +0.04  mim IHBAS -0.00  mim MAX +0.12
+Chiku tells Focal (all) v generalised    AUC 0.498 [0.451, 0.546]
+Chiku tells Focal left v focal right     AUC 0.535 [0.445, 0.621]
+Chiku tells JME v other generalised      AUC 0.625 [0.557, 0.695]

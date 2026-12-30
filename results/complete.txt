@@ -1,0 +1,26 @@
+
+ALL 8 ANSWERED: epilepsy/mimicker {'IHBAS': (441, 75), 'MAX': (160, 84)}
+  EEG only                                                     IHBAS 0.764 MAX 0.725 mean 0.745 [0.704, 0.786]
+  8 questions                                                  IHBAS 0.877 MAX 0.810 mean 0.843 [0.809, 0.876]
+  8 questions + Chiku 10 s                                     IHBAS 0.902 MAX 0.839 mean 0.870 [0.839, 0.898]
+  8 questions + Chiku + panel                                  IHBAS 0.916 MAX 0.851 mean 0.884 [0.854, 0.909]
+  all questions + Chiku + panel                                IHBAS 0.921 MAX 0.851 mean 0.886 [0.858, 0.913]
+  8 questions + Chiku + panel, trained on complete patients    IHBAS 0.915 MAX 0.850 mean 0.883 [0.853, 0.908]
+  same patients, answers erased as in incomplete records       IHBAS 0.860 MAX 0.823 mean 0.841 [0.811, 0.870]
+  same patients, no description at all                         IHBAS 0.827 MAX 0.821 mean 0.824 [0.793, 0.854]
+  same patients, answers swapped between them                  IHBAS 0.646 MAX 0.660 mean 0.653 [0.625, 0.682]
+  EEG gain over 8 questions +0.040 [+0.019, +0.063] | 10 s +0.027 [+0.012, +0.043] | cost of erasing -0.043 [-0.057, -0.028]
+
+SOMETHING BLANK: epilepsy/mimicker {'IHBAS': (100, 37), 'MAX': (121, 40)}
+  EEG only                                                     IHBAS 0.753 MAX 0.721 mean 0.737 [0.673, 0.795]
+  8 questions                                                  IHBAS 0.765 MAX 0.759 mean 0.762 [0.694, 0.820]
+  8 questions + Chiku 10 s                                     IHBAS 0.781 MAX 0.775 mean 0.778 [0.715, 0.834]
+  8 questions + Chiku + panel                                  IHBAS 0.819 MAX 0.789 mean 0.804 [0.746, 0.856]
+  all questions + Chiku + panel                                IHBAS 0.835 MAX 0.786 mean 0.811 [0.751, 0.861]
+  8 questions + Chiku + panel, trained on complete patients    IHBAS 0.824 MAX 0.796 mean 0.810 [0.751, 0.862]
+  same patients, answers erased as in incomplete records       IHBAS 0.821 MAX 0.790 mean 0.805 [0.747, 0.858]
+  same patients, no description at all                         IHBAS 0.822 MAX 0.790 mean 0.806 [0.748, 0.858]
+  same patients, answers swapped between them                  IHBAS 0.819 MAX 0.790 mean 0.804 [0.746, 0.857]
+  EEG gain over 8 questions +0.042 [+0.004, +0.081] | 10 s +0.016 [-0.016, +0.048] | cost of erasing +0.001 [-0.001, +0.004]
+
+mimicker kinds, complete v incomplete: {'complete': {'PNES': 0.73, 'syncope': 0.14, 'other': 0.13}, 'incomplete': {'PNES': 0.66, 'other': 0.19, 'syncope': 0.14}}

@@ -1,0 +1,6 @@
+# the study scripts
+-r requirements.txt
+scikit-learn>=1.4,<2
+pandas>=2.2
+matplotlib>=3.8,<4
+openpyxl>=3.1

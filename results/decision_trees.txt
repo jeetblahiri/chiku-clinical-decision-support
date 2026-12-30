@@ -1,0 +1,15 @@
+noise answers, trees, mean fill                IHBAS 0.666 MAX 0.659 mean 0.663 [0.629, 0.695]
+noise answers, trees, drawn fill               IHBAS 0.505 MAX 0.490 mean 0.498 [0.479, 0.515]
+trees drawn: questions                         IHBAS 0.805 MAX 0.799 mean 0.802 [0.772, 0.831]
+trees drawn: + Chiku + panel                   IHBAS 0.846 MAX 0.828 mean 0.837 [0.810, 0.863]
+trees drawn: + Chiku                           IHBAS 0.838 MAX 0.822 mean 0.830 [0.802, 0.857]
+trees drawn: + Chiku 10 s                      IHBAS 0.828 MAX 0.820 mean 0.824 [0.796, 0.851]
+linear: + fine-tuned Chiku + panel             IHBAS 0.876 MAX 0.837 mean 0.857 [0.830, 0.881]
+linear: + frozen Chiku + panel (same scaling)  IHBAS 0.875 MAX 0.834 mean 0.854 [0.827, 0.880]
+linear: questions + Chiku + panel              IHBAS 0.874 MAX 0.833 mean 0.854 [0.826, 0.879]
+trees: + EEG v questions                                  IHBAS 0.846 v 0.805  +0.041 [+0.018, +0.063] up in 5/5
+trees: + EEG v questions                                  MAX   0.828 v 0.799  +0.029 [+0.004, +0.053] up in 5/5
+trees: + EEG v questions                                  both  0.837 v 0.802  +0.035 [+0.018, +0.052]
+trees: + 10 s EEG v questions                             IHBAS 0.828 v 0.805  +0.023 [+0.004, +0.041] up in 5/5
+trees: + 10 s EEG v questions                             MAX   0.820 v 0.799  +0.021 [+0.002, +0.039] up in 5/5
+trees: + 10 s EEG v questions                             both  0.824 v 0.802  +0.022 [+0.009, +0.035]

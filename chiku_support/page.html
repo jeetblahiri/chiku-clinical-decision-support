@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiku decision support</title>
+<style>
+:root{color-scheme:light;--ink:#16202b;--soft:#55616e;--line:#d7dde3;--bg:#f3f5f7;--card:#fff;--act:#1f5fbf;--epi:#b8481a;--away:#1f5fbf;--mid:#5c6670}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 24px 0;max-width:1160px;margin:auto}h1{font-size:1.45rem;margin:0}header p{margin:4px 0 0;color:var(--soft);max-width:75ch}
+.warn{background:#fff4e2;border:1px solid #e9c98f;border-radius:8px;padding:10px 14px;margin-top:14px}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;max-width:1160px;margin:18px auto 40px;padding:0 24px;align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}h2{font-size:1.1rem;margin:0 0 12px}h3{font-size:.98rem;margin:22px 0 8px}
+fieldset{border:0;padding:0;margin:0;min-width:0}.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.q small,.hint{color:var(--soft);font-size:.86rem;display:block;font-weight:400}.q legend,.q>label{padding:0;float:left}
+.seg{display:inline-flex;border:1px solid #9aa6b2;border-radius:7px;overflow:hidden}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:8px 12px;border-left:1px solid #c3cbd3;white-space:nowrap}.seg label:first-child span{border-left:0}.seg input:checked+span{background:var(--act);color:#fff}.seg input:focus-visible+span{outline:3px solid #f0a500;outline-offset:-3px}
+input[type=number],select{font:inherit;padding:8px 10px;border:1px solid #9aa6b2;border-radius:7px;background:#fff;color:inherit;height:42px}input[type=number]{width:92px}
+.pair{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.ck{display:flex;gap:6px;align-items:center;font-size:.92rem}
+.drop{border:2px dashed #9aa6b2;border-radius:9px;padding:16px;text-align:center}.drop.over{border-color:var(--act);background:#eef4fd}.drop input{max-width:100%;font:inherit}
+button{font:inherit;font-weight:600;padding:11px 20px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#fff;cursor:pointer}button.alt{background:#fff;color:var(--act)}button:disabled{background:#c5ccd3;border-color:#c5ccd3;color:#39424b;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0a500;outline-offset:1px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.err{color:#a02013;font-weight:600;min-height:1.5em;margin:10px 0 0}
+#res{position:sticky;top:14px}.zone{font-size:1.55rem;font-weight:700;line-height:1.25;margin:0}.epilepsy{color:var(--epi)}.away{color:var(--away)}.unclear{color:var(--mid)}
+.bar{position:relative;height:14px;border-radius:7px;background:#e4e9ee;margin:34px 0 30px}.bar i{position:absolute;top:0;bottom:0;border-radius:7px}.bar b{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--ink)}.bar em{position:absolute;font-style:normal;font-size:.84rem;white-space:nowrap}.bar .up{bottom:22px}.bar .dn{top:22px;color:var(--soft)}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:center;font-size:.92rem;padding:3px 0}.ax{position:relative;height:16px;background:linear-gradient(#8a949e,#8a949e) center/1px 100% no-repeat}.ax i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.keys{display:flex;justify-content:space-between;font-size:.8rem;color:var(--soft)}.note{border-left:4px solid #e0a13a;padding:4px 12px;margin:12px 0}ul{padding-left:20px;margin:6px 0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:0 14px}header{padding:16px 14px 0}#res{position:static}}
+@media(max-width:560px){.q{grid-template-columns:minmax(0,1fr)}.pair{justify-content:flex-start}}
+@media print{#ask,.acts,.err{display:none}main{display:block}body{background:#fff}section{border:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>Chiku decision support</h1>
+<p>Eight answers and a routine EEG, for a person who has had episodes that may be epilepsy or may be something that looks like it.</p>
+<div class="warn"><strong>Research prototype.</strong> It has not been tested on new patients. Do not use it to diagnose, treat or rule out epilepsy.</div></header>
+<main>
+<section id="ask"><h2>About the patient</h2>
+<form id="f" novalidate>
+<div class="q" style="border-top:0"><label for="hospital">Hospital</label><select id="hospital"><option value="">Choose</option><option>IHBAS</option><option>MAX</option></select></div>
+<div class="q"><label for="age">1. Age now</label><div class="pair"><input id="age" type="number" min="1" max="110" step="any" inputmode="decimal"> years</div></div>
+<fieldset class="q" data-k="sex"><legend>2. Sex</legend><div class="seg"><label><input type="radio" name="sex" value="female"><span>Female</span></label><label><input type="radio" name="sex" value="male"><span>Male</span></label></div></fieldset>
+<div class="q"><label for="since">3. How long ago was the first episode?</label><div class="pair"><input id="since" type="number" min="0" step="any" inputmode="decimal"><select id="unit" aria-label="Unit of time"><option>days</option><option>weeks</option><option>months</option><option selected>years</option></select><label class="ck"><input type="checkbox" id="nosince"> Not known</label></div></div>
+<div id="yn"></div>
+<h3 style="margin-top:24px">EEG recording</h3>
+<div class="drop" id="drop"><label for="file">Drop an EDF file here, or choose one</label><br><input type="file" id="file" accept=".edf,.EDF" style="margin-top:8px"><div class="hint" id="fs" role="status" style="margin-top:8px">The file stays on this computer.</div></div>
+<fieldset class="q" style="border-top:0;margin-top:6px"><legend>How much EEG to use<small>The whole recording is more accurate.</small></legend><div class="seg"><label><input type="radio" name="mode" value="full" checked><span>Whole recording</span></label><label><input type="radio" name="mode" value="quick"><span>10 seconds</span></label></div></fieldset>
+<div class="err" id="err" role="alert"></div>
+<div class="acts"><button id="go">Show result</button><button type="button" class="alt" id="new">New patient</button></div>
+</form></section>
+<section id="res" aria-live="polite"><h2>Result</h2><div id="out"><p class="hint">Answer the questions and add the EEG to see the result.</p></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const YN=[["mood","4. Changes in mood or behaviour","Anxiety, anger, crying, low mood, panic, agitation or shouting with the episode"],["breath","5. Breathlessness, palpitations or sweating","Also chest discomfort, feeling cold or shivering with the episode"],["pain","6. Pain, numbness or weakness","Also tingling, burning or heaviness with the episode. Do not count headache"],["froth","7. Froth at the mouth",""],["tongue","8. Tongue bite",""]];
+for(const [k,t,s] of YN){const f=el("fieldset","q"),l=el("legend","",t);if(s)l.append(el("small","",s));const g=el("div","seg");for(const [v,n] of [["yes","Yes"],["no","No"],["unknown","Not known"]]){const a=el("label"),r=el("input");r.type="radio";r.name=k;r.value=v;a.append(r,el("span","",n));g.append(a)}f.append(l,g);$("yn").append(f)}
+let id=null,busy=0;const pick=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value,pct=v=>v>.99?"over 99%":v<.01?"under 1%":Math.round(100*v)+"%";
+const blank=()=>{$("out").replaceChildren(el("p","hint","Answer the questions and add the EEG to see the result."))};
+$("nosince").onchange=e=>{$("since").disabled=$("unit").disabled=e.target.checked};
+$("f").addEventListener("input",()=>{blank();$("err").textContent=""});
+async function load(file){if(!file)return;const me=++busy;id=null;blank();$("err").textContent="";$("go").disabled=true;$("fs").textContent="Reading the recording…";try{const r=await fetch("/eeg",{method:"POST",body:file}),j=await r.json();if(me!==busy)return;if(!r.ok)throw Error(j.error);id=j.id;$("fs").textContent=`Ready. ${j.info.clean} of ${j.info.total} ten-second stretches are clean, from ${j.info.channels} channels. Read in ${j.info.seconds} s.`}catch(e){if(me!==busy)return;$("fs").textContent="No recording added.";$("err").textContent=e instanceof TypeError?"The app is not responding. Start it again.":e.message}finally{if(me===busy)$("go").disabled=false}}
+$("file").onchange=e=>load(e.target.files[0]);const d=$("drop");d.ondragover=e=>{e.preventDefault();d.classList.add("over")};d.ondragleave=()=>d.classList.remove("over");d.ondrop=e=>{e.preventDefault();d.classList.remove("over");$("file").value="";load(e.dataTransfer.files[0])};
+$("new").onclick=()=>{busy++;id=null;$("f").reset();$("since").disabled=$("unit").disabled=false;$("go").disabled=false;$("err").textContent="";$("fs").textContent="The file stays on this computer.";blank()};
+$("f").onsubmit=async e=>{e.preventDefault();const err=t=>{$("err").textContent=t};if(!$("hospital").value)return err("Choose the hospital.");if(!$("age").value)return err("Enter the patient's age in years.");if(!pick("sex"))return err("Choose the patient's sex.");if(!$("nosince").checked&&!$("since").value)return err("Enter how long ago the first episode was, or choose Not known.");for(const [k,t] of YN)if(!pick(k))return err(`Answer question ${t}, or choose Not known.`);if(!id)return err("Add the EEG recording.");
+const a={id,hospital:$("hospital").value,mode:pick("mode"),age:+$("age").value,sex:pick("sex"),since:$("nosince").checked?null:+$("since").value,unit:$("unit").value};for(const [k] of YN)a[k]=pick(k);const me=busy;
+try{const r=await fetch("/score",{method:"POST",body:JSON.stringify(a)}),j=await r.json();if(me!==busy)return;if(!r.ok)return err(j.error);err("");show(j,a)}catch(x){err("The app is not responding. Start it again.")}};
+function show(r,a){const o=el("div"),W={epilepsy:"Points towards epilepsy",away:"Points away from epilepsy",unclear:"Unclear"},n=Math.round(100*r.among);o.append(el("p","zone "+r.zone,W[r.zone]));
+if(r.zone==="unclear")o.append(el("p","",`The answers and the EEG do not point clearly either way, so the tool gives no probability. Of 100 study patients at ${a.hospital} with an unclear result, ${n} had epilepsy.`));
+else{const b=el("div","bar"),i=el("i"),lo=Math.min(r.p,r.base),hi=Math.max(r.p,r.base);i.style.cssText=`left:${100*lo}%;width:${100*(hi-lo)}%;background:var(--${r.zone==="epilepsy"?"epi":"away"})`;const at=(v,c,t)=>{const m=el("b");m.style.left=100*v+"%";if(c==="dn")m.style.background="#7b8691";const l=el("em",c,t);if(v>.5){l.style.right=Math.max(0,100-100*v)+"%";l.style.transform=v>.78?"":"translateX(30%)"}else l.style.left=100*v+"%";b.append(m,l)};b.append(i);at(r.base,"dn",`${pct(r.base)} before (study patients at ${a.hospital})`);at(r.p,"up",`${r.limit?"about ":""}${pct(r.p)} chance of epilepsy with this tool`);o.append(b);
+if(r.zone==="away")o.append(el("p","note",`This does not rule out epilepsy. Of 100 study patients at ${a.hospital} who got “points away”, ${n} had it.`));else o.append(el("p","",`Of 100 study patients at ${a.hospital} who got “points towards”, ${n} had epilepsy.`));if(r.limit)o.append(el("p","hint",`This is the ${r.limit==="low"?"lowest":"highest"} chance the tool shows, because the study does not support a more certain number.`))}
+if(r.unknown)o.append(el("p","note",`${r.unknown===1?"One answer is":r.unknown+" answers are"} not known. The tool was less accurate in study records with missing answers.`));if(!r.age_ok)o.append(el("p","note","Very few study patients were this age, so the result is less certain."));
+o.append(el("h3","","What moved the result"));const L=["Time since first episode","Age","Sex","Mood or behaviour","Breath, heart or sweating","Pain, numbness or weakness","Froth at the mouth","Tongue bite","EEG background"],m=Math.max(1,...r.parts.map(Math.abs));const k=el("div","row");k.append(el("span"),(()=>{const q=el("div","keys");q.append(el("span","","← away"),el("span","","epilepsy →"));return q})());o.append(k);
+r.parts.map((v,j)=>[v,L[j]]).sort((x,y)=>Math.abs(y[0])-Math.abs(x[0])).forEach(([v,t])=>{const w=el("div","row"),x=el("div","ax"),i=el("i"),s=48*Math.abs(v)/m;i.style.cssText=`width:${s}%;${v>0?"left":"right"}:50%;background:var(--${v>0?"epi":"away"})`;x.append(i);x.setAttribute("role","img");x.setAttribute("aria-label",Math.abs(v)<.05?"little effect":v>0?"towards epilepsy":"away from epilepsy");w.append(el("span","",t),x);o.append(w)});
+o.append(el("h3","","The EEG background"));const u=el("ul");["Signal strength","Theta share (4–8 Hz)","Main rhythm speed","Theta synchrony"].forEach((t,j)=>u.append(el("li","",`${t}: higher than ${r.rank[j]} of 100 mimickers at ${a.hospital}`)));o.append(u,el("p","hint","In epilepsy, strength and theta tend to be higher and the main rhythm slower. The tool reads these lasting patterns. It does not look for spikes, so read the EEG for them as usual."));
+o.append(el("p","hint",a.mode==="quick"?"Used the first clean 10 seconds after the first minute.":`Used up to 60 of ${r.info.clean} clean 10-second stretches, spread over the recording.`));const c=el("div","acts"),p=el("button","alt","Print");p.type="button";p.onclick=()=>print();c.append(p);o.append(c);$("out").replaceChildren(o);if(innerWidth<860)$("res").scrollIntoView({behavior:"smooth"})}
+</script>
+</body>
+</html>

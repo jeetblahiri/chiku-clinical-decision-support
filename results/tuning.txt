@@ -1,0 +1,10 @@
+patients 1058, five partitions
+EEG alone                              Frozen, readout from both hospitals                            0.728 0.709 0.719 +0.0000 [+0.0000, +0.0000] higher in 0/5
+EEG alone                              Frozen, readout from the same hospital                         0.731 0.716 0.723 +0.0049 [-0.0143, +0.0242] higher in 4/5
+EEG alone                              Fine-tuned on both hospitals                                   0.733 0.719 0.726 +0.0073 [-0.0058, +0.0207] higher in 4/5
+EEG alone                              Fine-tuned on the same hospital                                0.723 0.724 0.723 +0.0045 [-0.0168, +0.0259] higher in 3/5
+EEG alone                              Fine-tuned on both, then on the same hospital                  0.724 0.731 0.727 +0.0088 [-0.0072, +0.0249] higher in 5/5
+EEG alone                              Pretraining continued in the same hospital, frozen             0.728 0.714 0.721 +0.0028 [-0.0175, +0.0232] higher in 4/5
+EEG alone                              Pretraining continued, then fine-tuned, same hospital          0.717 0.725 0.721 +0.0025 [-0.0196, +0.0248] higher in 3/5
+All questions, Chiku and the panel     Frozen                                                         0.875 0.834 0.854 +0.0000 [+0.0000, +0.0000] higher in 0/5
+All questions, Chiku and the panel     Fine-tuned on both hospitals                                   0.876 0.837 0.857 +0.0024 [-0.0000, +0.0048] higher in 5/5

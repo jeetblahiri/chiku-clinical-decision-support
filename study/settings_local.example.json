@@ -1,0 +1,13 @@
+{
+  "recordings": "/path/to/recordings",
+  "workbooks": "/path/to/workbooks",
+  "earlier_study": "/path/to/earlier_study",
+  "sme_study": "/path/to/sme_study",
+  "tuep": "/path/to/tuh_eeg_epilepsy",
+  "runs": "/path/to/chiku/runs",
+  "server": "/path/on/the/server/",
+  "scratch": "/dev/shm/chiku_study",
+  "same_patient": {
+    "SECOND_NUMBER": "FIRST_NUMBER"
+  }
+}

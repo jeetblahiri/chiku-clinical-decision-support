@@ -1,0 +1,18 @@
+reference                                      IHBAS 0.874 MAX 0.833 mean 0.854 [0.826, 0.879]
+answers replaced by noise, blanks kept         IHBAS 0.499 MAX 0.486 mean 0.493 [0.474, 0.511]
+without items a clinician might infer          IHBAS 0.857 MAX 0.827 mean 0.842 [0.813, 0.868]
+without age                                    IHBAS 0.887 MAX 0.817 mean 0.852 [0.826, 0.877]
+blanks filled with another patient's answer    IHBAS 0.862 MAX 0.823 mean 0.842 [0.815, 0.868]
+boosted trees instead of a linear score        IHBAS 0.885 MAX 0.860 mean 0.873 [0.849, 0.896]
+trees, questions only                          IHBAS 0.857 MAX 0.833 mean 0.845 [0.817, 0.871]
+tool trained on the other hospital only*       IHBAS 0.816 MAX 0.817 mean 0.816 [0.788, 0.845]
+
+subgroups [IHBAS, MAX]            n epi/mim, questions | EEG | all
+time, age, symptoms all known        [(339, 51), (147, 50)] [np.float64(0.859), np.float64(0.816)] [np.float64(0.75), np.float64(0.702)] [np.float64(0.891), np.float64(0.838)]
+drug-free mimickers v all epilepsy   [(541, 84), (281, 56)] [np.float64(0.861), np.float64(0.824)] [np.float64(0.758), np.float64(0.705)] [np.float64(0.889), np.float64(0.835)]
+drug-free both                       [(129, 84), (76, 56)] [np.float64(0.814), np.float64(0.787)] [np.float64(0.766), np.float64(0.702)] [np.float64(0.859), np.float64(0.813)]
+age 15-50                            [(461, 85), (205, 84)] [np.float64(0.88), np.float64(0.807)] [np.float64(0.777), np.float64(0.704)] [np.float64(0.912), np.float64(0.832)]
+first episode within a year          [(174, 61), (81, 77)] [np.float64(0.833), np.float64(0.725)] [np.float64(0.719), np.float64(0.682)] [np.float64(0.851), np.float64(0.756)]
+epilepsy v PNES or dissociative     [98, 71] [np.float64(0.866), np.float64(0.767)] [np.float64(0.741), np.float64(0.726)] [np.float64(0.887), np.float64(0.803)]
+epilepsy v syncope                  [91, 26] [np.float64(0.832), np.float64(0.848)] [np.float64(0.74), np.float64(0.78)] [np.float64(0.864), np.float64(0.873)]
+epilepsy v TIA or metabolic         [0, 17] [None, np.float64(0.921)] [None, np.float64(0.666)] [None, np.float64(0.904)]

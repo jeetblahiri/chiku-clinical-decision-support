@@ -1,0 +1,61 @@
+
+ all patients n by hospital [(541, 112), (281, 124)]
+all patients
+  tool, whole recording    IHBAS 0.880 [0.843, 0.910] MAX 0.831 [0.791, 0.869] both 0.856 [0.829, 0.879]
+  tool, 10 s               IHBAS 0.861 [0.821, 0.895] MAX 0.816 [0.772, 0.854] both 0.839 [0.811, 0.863]
+  8 answers only           IHBAS 0.838 [0.795, 0.877] MAX 0.793 [0.745, 0.835] both 0.815 [0.785, 0.844]
+  Chiku alone, 10 s        IHBAS 0.705 [0.652, 0.754] MAX 0.710 [0.656, 0.759] both 0.708 [0.671, 0.741]
+  Chiku alone, whole       IHBAS 0.737 [0.688, 0.782] MAX 0.721 [0.668, 0.770] both 0.729 [0.695, 0.760]
+    tool, whole recording - 8 answers only: +0.040 [+0.022, +0.059]
+    tool, 10 s - 8 answers only: +0.023 [+0.011, +0.036]
+    tool, whole recording - tool, 10 s: +0.017 [+0.005, +0.029]
+
+ all 8 answered n by hospital [(441, 75), (160, 84)]
+all 8 answered
+  tool, whole recording    IHBAS 0.915 [0.884, 0.944] MAX 0.850 [0.800, 0.892] both 0.883 [0.855, 0.908]
+  tool, 10 s               IHBAS 0.901 [0.868, 0.934] MAX 0.836 [0.784, 0.882] both 0.869 [0.838, 0.895]
+  8 answers only           IHBAS 0.874 [0.832, 0.913] MAX 0.808 [0.753, 0.862] both 0.841 [0.807, 0.873]
+  Chiku alone, 10 s        IHBAS 0.718 [0.662, 0.773] MAX 0.725 [0.660, 0.785] both 0.722 [0.680, 0.763]
+  Chiku alone, whole       IHBAS 0.746 [0.693, 0.797] MAX 0.730 [0.661, 0.789] both 0.738 [0.696, 0.778]
+    tool, whole recording - 8 answers only: +0.041 [+0.019, +0.062]
+    tool, 10 s - 8 answers only: +0.027 [+0.011, +0.042]
+    tool, whole recording - tool, 10 s: +0.014 [+0.001, +0.026]
+
+ drug-free both n by hospital [(129, 84), (76, 56)]
+drug-free both
+  tool, whole recording    IHBAS 0.848 [0.797, 0.897] MAX 0.808 [0.732, 0.880] both 0.828 [0.784, 0.872]
+  tool, 10 s               IHBAS 0.819 [0.759, 0.873] MAX 0.794 [0.715, 0.865] both 0.807 [0.760, 0.852]
+  8 answers only           IHBAS 0.788 [0.719, 0.845] MAX 0.774 [0.683, 0.852] both 0.781 [0.726, 0.828]
+  Chiku alone, 10 s        IHBAS 0.726 [0.662, 0.789] MAX 0.680 [0.592, 0.762] both 0.703 [0.649, 0.756]
+  Chiku alone, whole       IHBAS 0.757 [0.693, 0.818] MAX 0.698 [0.610, 0.779] both 0.727 [0.675, 0.778]
+    tool, whole recording - 8 answers only: +0.047 [+0.018, +0.081]
+    tool, 10 s - 8 answers only: +0.025 [+0.004, +0.049]
+    tool, whole recording - tool, 10 s: +0.022 [+0.004, +0.041]
+
+ epilepsy WITHOUT reported discharges v all mimickers n by hospital [(166, 112), (127, 124)]
+epilepsy WITHOUT reported discharges v all mimickers
+  tool, whole recording    IHBAS 0.846 [0.799, 0.890] MAX 0.811 [0.759, 0.861] both 0.828 [0.792, 0.862]
+  tool, 10 s               IHBAS 0.837 [0.789, 0.884] MAX 0.816 [0.766, 0.862] both 0.827 [0.792, 0.859]
+  8 answers only           IHBAS 0.820 [0.770, 0.869] MAX 0.814 [0.761, 0.862] both 0.817 [0.782, 0.853]
+  Chiku alone, 10 s        IHBAS 0.663 [0.600, 0.723] MAX 0.633 [0.565, 0.697] both 0.648 [0.604, 0.692]
+  Chiku alone, whole       IHBAS 0.693 [0.634, 0.749] MAX 0.627 [0.560, 0.689] both 0.660 [0.616, 0.701]
+    tool, whole recording - 8 answers only: +0.011 [-0.011, +0.034]
+    tool, 10 s - 8 answers only: +0.010 [-0.006, +0.026]
+    tool, whole recording - tool, 10 s: +0.002 [-0.013, +0.016]
+
+ epilepsy WITH reported discharges v all mimickers n by hospital [(124, 112), (79, 124)]
+epilepsy WITH reported discharges v all mimickers
+  tool, whole recording    IHBAS 0.933 [0.898, 0.963] MAX 0.874 [0.818, 0.922] both 0.903 [0.869, 0.932]
+  tool, 10 s               IHBAS 0.899 [0.853, 0.935] MAX 0.833 [0.773, 0.890] both 0.866 [0.828, 0.900]
+  8 answers only           IHBAS 0.878 [0.828, 0.919] MAX 0.777 [0.707, 0.844] both 0.828 [0.785, 0.868]
+  Chiku alone, 10 s        IHBAS 0.783 [0.726, 0.836] MAX 0.785 [0.719, 0.844] both 0.784 [0.740, 0.825]
+  Chiku alone, whole       IHBAS 0.822 [0.764, 0.872] MAX 0.806 [0.743, 0.861] both 0.814 [0.771, 0.853]
+    tool, whole recording - 8 answers only: +0.076 [+0.050, +0.102]
+    tool, 10 s - 8 answers only: +0.038 [+0.020, +0.058]
+    tool, whole recording - tool, 10 s: +0.038 [+0.024, +0.051]
+
+COHORT {'no': 462, '': 389, 'yes': 207} {'exposed': 558, 'free': 345, 'unclear': 155}
+  IHBAS epilepsy n 541 age median 22 IQR 18-32 known 534 | female 228/538 | discharges reported 124/290 | complete 441 | free 129
+  IHBAS mimicker n 112 age median 24 IQR 17-34 known 107 | female 76/107 | discharges reported 1/64 | complete 75 | free 84
+  MAX epilepsy n 281 age median 26 IQR 19-37 known 281 | female 123/280 | discharges reported 79/206 | complete 160 | free 76
+  MAX mimicker n 124 age median 40 IQR 29-53 known 124 | female 71/124 | discharges reported 3/109 | complete 84 | free 56

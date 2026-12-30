@@ -1,0 +1,4 @@
+# the tool. Tested on Python 3.12
+numpy>=2,<3
+scipy>=1.15,<2
+torch>=2.5,<3

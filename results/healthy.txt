@@ -1,0 +1,36 @@
+epilepsy, mimicker, healthy: [281 124  76] | median age [np.float64(26.0), np.float64(40.0), np.float64(28.5)] | female [np.float64(0.44), np.float64(0.57), np.float64(0.47)]
+
+AUC by pair, three-way macro AUC, balanced accuracy (chance .333)
+Chiku 2.5M                epilepsy v mimicker 0.721 [0.673,0.771] | epilepsy v healthy 0.739 [0.685,0.791] | mimicker v healthy 0.615 [0.543,0.686]
+                          epilepsy v rest 0.725 [0.682,0.766] | patient v healthy 0.690 [0.630,0.747] | macro 0.701 [0.664,0.736] | balanced accuracy 0.511
+Chiku 2.5M + age, sex     epilepsy v mimicker 0.744 [0.696,0.792] | epilepsy v healthy 0.730 [0.675,0.781] | mimicker v healthy 0.636 [0.562,0.708]
+                          epilepsy v rest 0.734 [0.688,0.775] | patient v healthy 0.679 [0.617,0.738] | macro 0.709 [0.670,0.744] | balanced accuracy 0.520
+Chiku 122K                epilepsy v mimicker 0.703 [0.653,0.754] | epilepsy v healthy 0.723 [0.671,0.778] | mimicker v healthy 0.583 [0.510,0.650]
+                          epilepsy v rest 0.709 [0.665,0.753] | patient v healthy 0.674 [0.620,0.729] | macro 0.683 [0.646,0.721] | balanced accuracy 0.504
+Chiku 122K + age, sex     epilepsy v mimicker 0.731 [0.682,0.779] | epilepsy v healthy 0.710 [0.657,0.766] | mimicker v healthy 0.627 [0.550,0.696]
+                          epilepsy v rest 0.717 [0.673,0.760] | patient v healthy 0.669 [0.610,0.728] | macro 0.696 [0.661,0.736] | balanced accuracy 0.512
+panel                     epilepsy v mimicker 0.713 [0.665,0.760] | epilepsy v healthy 0.731 [0.672,0.789] | mimicker v healthy 0.600 [0.533,0.665]
+                          epilepsy v rest 0.717 [0.673,0.759] | patient v healthy 0.685 [0.625,0.741] | macro 0.689 [0.652,0.724] | balanced accuracy 0.502
+panel + age, sex          epilepsy v mimicker 0.732 [0.684,0.781] | epilepsy v healthy 0.720 [0.663,0.776] | mimicker v healthy 0.626 [0.555,0.700]
+                          epilepsy v rest 0.722 [0.680,0.763] | patient v healthy 0.671 [0.611,0.730] | macro 0.695 [0.658,0.732] | balanced accuracy 0.511
+Chiku + panel             epilepsy v mimicker 0.720 [0.671,0.767] | epilepsy v healthy 0.741 [0.686,0.792] | mimicker v healthy 0.595 [0.524,0.659]
+                          epilepsy v rest 0.728 [0.684,0.768] | patient v healthy 0.693 [0.633,0.746] | macro 0.698 [0.658,0.734] | balanced accuracy 0.519
+Chiku + panel + age, sex  epilepsy v mimicker 0.736 [0.687,0.783] | epilepsy v healthy 0.734 [0.678,0.784] | mimicker v healthy 0.612 [0.540,0.681]
+                          epilepsy v rest 0.733 [0.690,0.773] | patient v healthy 0.682 [0.620,0.738] | macro 0.703 [0.665,0.739] | balanced accuracy 0.523
+age, sex only             epilepsy v mimicker 0.681 [0.625,0.730] | epilepsy v healthy 0.526 [0.463,0.587] | mimicker v healthy 0.614 [0.537,0.692]
+                          epilepsy v rest 0.629 [0.578,0.675] | patient v healthy 0.530 [0.465,0.594] | macro 0.610 [0.569,0.649] | balanced accuracy 0.426
+
+Chiku + panel: rows = true, columns = called epilepsy mimicker healthy
+[[0.59 0.21 0.2 ]
+ [0.24 0.42 0.34]
+ [0.19 0.27 0.54]]
+
+Chiku + panel + age, sex: rows = true, columns = called epilepsy mimicker healthy
+[[0.58 0.22 0.2 ]
+ [0.21 0.46 0.33]
+ [0.18 0.29 0.52]]
+
+shuffled labels: {'Chiku + panel': np.float64(0.503), 'panel': np.float64(0.485)}
+
+epilepsy v mimicker, healthy added to training 0.735 v 0.735  -0.000 [-0.018,+0.018]
+42 s

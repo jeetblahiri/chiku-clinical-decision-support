@@ -1,0 +1,23 @@
+# private inputs and anything that could hold patient data
+/data/
+/study/settings_local.json
+*.edf
+*.bdf
+*.xlsx
+*.pkl
+*.npy
+*.npz
+*.pt
+!/weights/*.pt
+!/weights/decision_model.npz
+
+# rebuilt by the study scripts
+/figures/
+/tables/
+
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+*.log

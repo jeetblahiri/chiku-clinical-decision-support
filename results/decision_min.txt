@@ -1,0 +1,50 @@
+
+EEG in the model: full. Number of questions -> AUC
+   0 IHBAS 0.743 MAX 0.727 mean 0.735 [0.701, 0.769]
+   1 IHBAS 0.799 MAX 0.796 mean 0.798 [0.768, 0.827]
+   2 IHBAS 0.818 MAX 0.791 mean 0.805 [0.777, 0.833]
+   3 IHBAS 0.829 MAX 0.795 mean 0.812 [0.784, 0.839]
+   4 IHBAS 0.840 MAX 0.802 mean 0.821 [0.794, 0.847]
+   5 IHBAS 0.853 MAX 0.806 mean 0.830 [0.803, 0.855]
+   6 IHBAS 0.867 MAX 0.812 mean 0.839 [0.813, 0.864]
+   7 IHBAS 0.870 MAX 0.817 mean 0.844 [0.817, 0.868]
+   8 IHBAS 0.869 MAX 0.821 mean 0.845 [0.819, 0.870]
+   9 IHBAS 0.872 MAX 0.825 mean 0.849 [0.823, 0.874]
+  10 IHBAS 0.872 MAX 0.825 mean 0.849 [0.823, 0.874]
+  11 IHBAS 0.875 MAX 0.827 mean 0.851 [0.825, 0.876]
+  12 IHBAS 0.877 MAX 0.827 mean 0.852 [0.825, 0.876]
+  first 5 chosen, folds of 25: {'years since first episode': 25, 'mood or behaviour': 24, 'breath, heart or sweating': 17, 'pain, numbness or weakness': 17, 'froths at the mouth': 17, 'age now': 11, 'female': 10, 'bites tongue': 3, 'body goes stiff': 1}
+  first 8 chosen, folds of 25: {'years since first episode': 25, 'breath, heart or sweating': 25, 'mood or behaviour': 25, 'pain, numbness or weakness': 23, 'female': 20, 'froths at the mouth': 19, 'age now': 17, 'warning feeling before': 11, 'body goes stiff': 9, 'loses consciousness': 7, 'faints or blacks out': 6, 'bites tongue': 5, 'eyes roll up': 3, 'age at first episode': 3, 'days since last episode': 1, 'head injury or brain illness': 1}
+
+EEG in the model: 10 s. Number of questions -> AUC
+   0 IHBAS 0.703 MAX 0.710 mean 0.706 [0.669, 0.743]
+   1 IHBAS 0.775 MAX 0.777 mean 0.776 [0.745, 0.807]
+   2 IHBAS 0.784 MAX 0.774 mean 0.779 [0.748, 0.810]
+   3 IHBAS 0.798 MAX 0.780 mean 0.789 [0.761, 0.819]
+   4 IHBAS 0.806 MAX 0.789 mean 0.798 [0.769, 0.827]
+   5 IHBAS 0.824 MAX 0.798 mean 0.811 [0.782, 0.839]
+   6 IHBAS 0.833 MAX 0.802 mean 0.818 [0.790, 0.845]
+   7 IHBAS 0.840 MAX 0.805 mean 0.822 [0.795, 0.850]
+   8 IHBAS 0.846 MAX 0.807 mean 0.826 [0.798, 0.854]
+   9 IHBAS 0.848 MAX 0.808 mean 0.828 [0.800, 0.855]
+  10 IHBAS 0.853 MAX 0.812 mean 0.832 [0.804, 0.860]
+  11 IHBAS 0.856 MAX 0.814 mean 0.835 [0.808, 0.862]
+  12 IHBAS 0.858 MAX 0.818 mean 0.838 [0.810, 0.865]
+  first 5 chosen, folds of 25: {'years since first episode': 25, 'mood or behaviour': 24, 'age now': 18, 'breath, heart or sweating': 17, 'pain, numbness or weakness': 13, 'froths at the mouth': 10, 'female': 9, 'bites tongue': 6, 'body goes stiff': 2, 'age at first episode': 1}
+  first 8 chosen, folds of 25: {'years since first episode': 25, 'breath, heart or sweating': 25, 'mood or behaviour': 25, 'age now': 21, 'pain, numbness or weakness': 21, 'female': 17, 'bites tongue': 14, 'froths at the mouth': 12, 'warning feeling before': 11, 'faints or blacks out': 8, 'body goes stiff': 7, 'loses consciousness': 6, 'eyes roll up': 4, 'age at first episode': 3, 'stares or stops': 1}
+
+EEG in the model: none. Number of questions -> AUC
+   1 IHBAS 0.714 MAX 0.715 mean 0.715 [0.680, 0.748]
+   2 IHBAS 0.718 MAX 0.770 mean 0.744 [0.712, 0.776]
+   3 IHBAS 0.761 MAX 0.776 mean 0.769 [0.737, 0.799]
+   4 IHBAS 0.778 MAX 0.776 mean 0.777 [0.746, 0.808]
+   5 IHBAS 0.789 MAX 0.780 mean 0.785 [0.754, 0.816]
+   6 IHBAS 0.796 MAX 0.783 mean 0.790 [0.758, 0.820]
+   7 IHBAS 0.804 MAX 0.788 mean 0.796 [0.765, 0.828]
+   8 IHBAS 0.814 MAX 0.789 mean 0.802 [0.771, 0.832]
+   9 IHBAS 0.820 MAX 0.791 mean 0.805 [0.775, 0.836]
+  10 IHBAS 0.830 MAX 0.794 mean 0.812 [0.781, 0.842]
+  11 IHBAS 0.837 MAX 0.795 mean 0.816 [0.785, 0.845]
+  12 IHBAS 0.838 MAX 0.795 mean 0.817 [0.786, 0.846]
+  first 5 chosen, folds of 25: {'years since first episode': 25, 'mood or behaviour': 25, 'age now': 24, 'female': 18, 'breath, heart or sweating': 11, 'froths at the mouth': 10, 'pain, numbness or weakness': 7, 'eyes roll up': 3, 'age at first episode': 1, 'body goes stiff': 1}
+  first 8 chosen, folds of 25: {'years since first episode': 25, 'mood or behaviour': 25, 'female': 25, 'age now': 24, 'breath, heart or sweating': 22, 'pain, numbness or weakness': 19, 'faints or blacks out': 16, 'eyes roll up': 13, 'froths at the mouth': 10, 'body goes stiff': 8, 'warning feeling before': 4, 'bites tongue': 3, 'loses consciousness': 2, 'age at first episode': 2, 'head injury or brain illness': 1, 'one side of the body': 1}

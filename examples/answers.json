@@ -1,0 +1,13 @@
+{
+  "hospital": "MAX",
+  "mode": "full",
+  "age": 28,
+  "sex": "female",
+  "since": 3,
+  "unit": "years",
+  "mood": "no",
+  "breath": "no",
+  "pain": "no",
+  "froth": "yes",
+  "tongue": "unknown"
+}
