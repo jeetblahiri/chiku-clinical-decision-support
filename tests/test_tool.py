@@ -4,6 +4,7 @@ python -m unittest discover -s tests
 """
 
 import http.client
+import importlib.util
 import json
 import sys
 import tempfile
@@ -13,6 +14,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 import numpy as np
+import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "examples")]
@@ -53,6 +55,18 @@ class Tool(unittest.TestCase):
             out = encoder.embed(self.x[None, :, :2000], np.ones(19, bool), name)
             self.assertEqual(out.shape, (1, 40 * width))
             self.assertTrue(np.isfinite(out).all())
+
+    def test_browser_front_end(self):
+        spec = importlib.util.spec_from_file_location("web_encoder", ROOT / "web/encoder.py")
+        web = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(web)
+        web.WEIGHTS = ROOT / "web/model"
+        for missing in ([], [4], [0, 11, 18]):
+            mask = np.ones(19, bool)
+            mask[missing] = False
+            x = (self.x[None, :, :2000] * mask[:, None]).astype(np.float32)
+            views = encoder.load().front(torch.from_numpy(x), torch.from_numpy(mask[None]))[0]
+            np.testing.assert_allclose(web.inputs(x, mask), views.numpy(), atol=1e-3)
 
     def test_features(self):
         F, shown, info = self.eeg

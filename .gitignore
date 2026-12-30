@@ -10,10 +10,15 @@
 *.pt
 !/weights/*.pt
 !/weights/decision_model.npz
+!/web/model/field.npz
 
 # rebuilt by the study scripts
 /figures/
 /tables/
+
+# the browser version
+/_site/
+node_modules/
 
 .DS_Store
 .venv/

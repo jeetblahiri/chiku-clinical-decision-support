@@ -161,8 +161,8 @@ def background(x):
     return np.stack(rows).astype(np.float32)
 
 
-def features(path):
-    """Everything the decision model and the display need from one recording."""
+def prepare(path):
+    """Everything except the encoder: the windows it has to read, and what is already known."""
     w, mask, starts, total = windows(path)
     n = len(w)
     spread = lambda k, m: np.linspace(0, m - 1, min(k, m)).round().astype(int)
@@ -172,11 +172,14 @@ def features(path):
     w90 = np.clip(w[np.arange(90) % min(n, 90)], -3200, 3200)
     w90 = np.round(w90 * 10).astype(np.int16).astype(np.float32) / 10
     measures, coupling = panel(w60)
-    found = {
-        "chiku": encoder.embed(w30, mask).mean(0),
-        "panel": np.nan_to_num(measures),
-        "lag": np.nan_to_num(coupling),
-        "first": encoder.embed(w90[:1], mask)[0],
-    }
+    found = {"panel": np.nan_to_num(measures), "lag": np.nan_to_num(coupling)}
     info = dict(clean=n, total=total, channels=int(mask.sum()), first=float(starts[0]))
-    return found, background(w90).mean(1), info
+    return w30, w90[:1], mask, (found, background(w90).mean(1), info)
+
+
+def features(path):
+    """Everything the decision model and the display need from one recording."""
+    whole, first, mask, (found, shown, info) = prepare(path)
+    found["chiku"] = encoder.embed(whole, mask).mean(0)
+    found["first"] = encoder.embed(first, mask)[0]
+    return found, shown, info

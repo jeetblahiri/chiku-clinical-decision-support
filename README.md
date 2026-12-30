@@ -6,7 +6,11 @@ This is the code and the trained model of the paper **Foundation Models in Clini
 
 > **Research use only.** The tool has not been tested on new patients and is not a medical device. It must not be used to diagnose, treat or rule out epilepsy.
 
-## Try it
+## Use it in the browser
+
+**[Open the tool](https://jeetblahiri.github.io/chiku-clinical-decision-support/)**. Nothing has to be installed. Everything runs inside the browser, so neither the recording nor the answers leave the computer. The first visit loads about 55 MB. A simulated recording is offered on the page.
+
+## Install it
 
 Use Python 3.12. No graphics processor is needed.
 
@@ -60,6 +64,7 @@ AUC in 1,058 patients, each scored by a version that had not seen that patient. 
 | [`chiku_support/`](chiku_support) | The tool: EDF reader, EEG measures, decision model, web page |
 | [`chiku/`](chiku) | The Chiku encoder, copied from [the Chiku repository](https://github.com/jeetblahiri/chiku) |
 | [`weights/`](weights) | Pretrained encoders and the trained decision model |
+| [`web/`](web) | The browser version, published on GitHub Pages |
 | [`examples/`](examples) | A made-up recording and example answers |
 | [`tests/`](tests) | Checks that need no patient data |
 | [`study/`](study) | The analysis scripts of the paper |
