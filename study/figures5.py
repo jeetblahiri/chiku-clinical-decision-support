@@ -141,7 +141,7 @@ def learned():
         1, 2, left=0.19, right=0.985, bottom=0.585, top=0.95, width_ratios=(1.25, 0.8), wspace=0.18
     )
     gb = f.add_gridspec(
-        1, 2, left=0.12, right=0.985, bottom=0.09, top=0.44, width_ratios=(0.72, 1), wspace=0.75
+        1, 2, left=0.12, right=0.985, bottom=0.09, top=0.44, width_ratios=(0.72, 0.9), wspace=1.0
     )
     a = f.add_subplot(gt[0])
     N = [
@@ -224,6 +224,7 @@ def learned():
         dot(a, r.auc, r.lo, r.hi, i, INK if k == "as recorded" else OR if sig else BL, f"{r.auc:.2f}")
     a.set_yticks(range(len(R)), [l for _, l, _ in R[::-1]])
     a.set_xlim(0.62, 0.79)
+    a.set_xticks([0.65, 0.70, 0.75])
     a.axvline(T.loc["as recorded", "auc"], color="#cccccc", lw=1, zorder=0)
     a.set_xlabel("AUC of Chiku alone")
     a.legend(
