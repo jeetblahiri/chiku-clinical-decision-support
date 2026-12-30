@@ -1,6 +1,6 @@
 # Chiku decision support
 
-A fast, lightweight decision support tool for suspected epilepsy. It joins **Chiku**, a compact EEG foundation model, with eight questions about the patient and the episodes, and answers in one of three ways: towards epilepsy, away from it, or unclear.
+A fast, lightweight decision support tool for suspected epilepsy. It joins **Chiku**, an EEG foundation model of only 122 thousand parameters, with eight questions about the patient and the episodes, and answers in one of three ways: towards epilepsy, away from it, or unclear.
 
 This is the code and the trained model of the paper **Foundation Models in Clinical Decision Support for Suspected Epilepsy: A Fast, Lightweight and Interpretable System** by Jeet Bandhu Lahiri and Siddharth Panwar.
 
@@ -8,7 +8,7 @@ This is the code and the trained model of the paper **Foundation Models in Clini
 
 ## Use it in the browser
 
-**[Open the tool](https://jeetblahiri.github.io/chiku-clinical-decision-support/)**. Nothing has to be installed. Everything runs inside the browser, so neither the recording nor the answers leave the computer. The first visit loads about 55 MB. A simulated recording is offered on the page.
+**[Open the tool](https://jeetblahiri.github.io/chiku-clinical-decision-support/)**. Nothing has to be installed. Everything runs inside the browser, so neither the recording nor the answers leave the computer. The first visit loads about 45 MB. A simulated recording is offered on the page.
 
 ## Install it
 
@@ -48,12 +48,12 @@ AUC in 1,058 patients, each scored by a version that had not seen that patient. 
 | Information used | AUC |
 | --- | --- |
 | Eight answers | 0.815 (0.785-0.844) |
-| Eight answers and 10 seconds of EEG | 0.839 (0.811-0.863) |
-| Eight answers and the whole recording | 0.856 (0.829-0.879) |
+| Eight answers and 10 seconds of EEG | 0.837 (0.809-0.863) |
+| Eight answers and the whole recording | 0.854 (0.827-0.878) |
 
 - A result *away* from epilepsy does not rule it out: about four in ten of these patients had epilepsy.
 - The gain from the EEG is not established in patients whose recordings showed no epileptic discharges.
-- In a third centre the EEG part reached 0.779, but the date of the recording alone reached 0.774, so this is not a clean confirmation.
+- In a third centre the EEG part reached 0.780 with the whole recording and 0.691 with ten seconds, but the date of the recording alone reached 0.774, so this is not a clean confirmation.
 
 [MODEL_CARD.md](MODEL_CARD.md) gives the full list of limits.
 
@@ -66,7 +66,7 @@ AUC in 1,058 patients, each scored by a version that had not seen that patient. 
 | [`weights/`](weights) | Pretrained encoders and the trained decision model |
 | [`web/`](web) | The browser version, published on GitHub Pages |
 | [`examples/`](examples) | A made-up recording and example answers |
-| [`tests/`](tests) | Checks that need no patient data |
+| [`tests/`](tests) | Checks that need no patient data, and the equations of the paper written out on their own |
 | [`study/`](study) | The analysis scripts of the paper |
 | [`results/`](results) | Summary results, with no patient-level data |
 
@@ -77,8 +77,8 @@ import numpy as np
 from chiku_support.encoder import embed
 
 windows = np.random.randn(2, 19, 2000) * 20    # microvolts, 200 Hz, sites as in chiku_support/edf.py
-features = embed(windows, np.ones(19, bool))   # [2, 6400]
-small = embed(windows, np.ones(19, bool), "122K")
+features = embed(windows, np.ones(19, bool))   # [2, 1920]
+larger = embed(windows, np.ones(19, bool), "2.5M")    # [2, 6400], not used by the tool
 ```
 
 ## Check the installation

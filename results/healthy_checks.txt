@@ -15,17 +15,17 @@ year
 23     88  42   8
 24     75  27   9
 25     26   1   0
-median minutes [np.float64(25.6), np.float64(27.3), np.float64(25.1)]
-recorder settings    {'epilepsy v mimicker': np.float64(0.502), 'epilepsy v healthy': np.float64(0.477), 'mimicker v healthy': np.float64(0.5)}
-recording length     {'epilepsy v mimicker': np.float64(0.582), 'epilepsy v healthy': np.float64(0.559), 'mimicker v healthy': np.float64(0.702)}
-year and month       {'epilepsy v mimicker': np.float64(0.587), 'epilepsy v healthy': np.float64(0.716), 'mimicker v healthy': np.float64(0.693)}
-hour of day          {'epilepsy v mimicker': np.float64(0.439), 'epilepsy v healthy': np.float64(0.502), 'mimicker v healthy': np.float64(0.547)}
+median minutes [25.6, 27.3, 25.1]
+recorder settings    {'epilepsy v mimicker': 0.502, 'epilepsy v healthy': 0.477, 'mimicker v healthy': 0.5}
+recording length     {'epilepsy v mimicker': 0.582, 'epilepsy v healthy': 0.559, 'mimicker v healthy': 0.702}
+year and month       {'epilepsy v mimicker': 0.587, 'epilepsy v healthy': 0.716, 'mimicker v healthy': 0.693}
+hour of day          {'epilepsy v mimicker': 0.439, 'epilepsy v healthy': 0.502, 'mimicker v healthy': 0.547}
 
-same years (2022 only), EEG: {'epilepsy v mimicker': '0.737 [0.660,0.810]', 'epilepsy v healthy': '0.771 [0.701,0.836]', 'mimicker v healthy': '0.643 [0.558,0.726]'}
-age 15 to 50, EEG: {'epilepsy v mimicker': '0.682 [0.618,0.740]', 'epilepsy v healthy': '0.727 [0.660,0.784]', 'mimicker v healthy': '0.619 [0.540,0.692]'}
-similar length, EEG: {'epilepsy v mimicker': '0.724 [0.666,0.785]', 'epilepsy v healthy': '0.775 [0.720,0.825]', 'mimicker v healthy': '0.604 [0.524,0.673]'}
-epilepsy without reported discharges v healthy: 0.644 [0.568,0.709] | with 0.847 [0.792,0.899] | n 127 79
-drug-free epilepsy v healthy: 0.749 [0.672,0.822] n 76 | drug-free mimicker v healthy 0.586 [0.508,0.661]
+same years (2022 only), EEG: {'epilepsy v mimicker': '0.717 [0.636,0.792]', 'epilepsy v healthy': '0.757 [0.687,0.825]', 'mimicker v healthy': '0.624 [0.542,0.707]'}
+age 15 to 50, EEG: {'epilepsy v mimicker': '0.676 [0.610,0.734]', 'epilepsy v healthy': '0.714 [0.650,0.771]', 'mimicker v healthy': '0.619 [0.543,0.692]'}
+similar length, EEG: {'epilepsy v mimicker': '0.706 [0.649,0.766]', 'epilepsy v healthy': '0.757 [0.698,0.809]', 'mimicker v healthy': '0.593 [0.513,0.664]'}
+epilepsy without reported discharges v healthy: 0.620 [0.546,0.691] | with 0.855 [0.803,0.907] | n 127 79
+drug-free epilepsy v healthy: 0.753 [0.675,0.830] n 76 | drug-free mimicker v healthy 0.583 [0.507,0.662]
 
 background signals, mean over the head, age and sex removed, in SD of the healthy (95% interval)
   total power                               epilepsy - healthy +0.51 [+0.25,+0.77] | mimicker - healthy +0.02 [-0.27,+0.31] | epilepsy - mimicker +0.49 [+0.27,+0.70]

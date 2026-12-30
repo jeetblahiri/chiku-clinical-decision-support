@@ -1,7 +1,7 @@
 """Figures of the final paper. python figures5.py -> figures/*.pdf|png"""
 
 from figures3 import *
-import figures3, re as re_
+import figures3, os, re as re_
 from matplotlib.lines import Line2D
 
 figures3.OUT_ = REPO / "figures"
@@ -141,7 +141,7 @@ def learned():
         1, 2, left=0.19, right=0.985, bottom=0.585, top=0.95, width_ratios=(1.25, 0.8), wspace=0.18
     )
     gb = f.add_gridspec(
-        1, 2, left=0.12, right=0.985, bottom=0.09, top=0.44, width_ratios=(0.72, 0.9), wspace=1.0
+        1, 2, left=0.12, right=0.985, bottom=0.09, top=0.44, width_ratios=(0.72, 1), wspace=0.95
     )
     a = f.add_subplot(gt[0])
     N = [
@@ -176,13 +176,13 @@ def learned():
     a.legend(h[::-1], l[::-1], frameon=False, loc="upper left", bbox_to_anchor=(0, 0.98))
     clean(a, "a  What the features contain")
     a = f.add_subplot(gt[1])
-    im, P = head(a, H.percent.values, (0, 12), LinearSegmentedColormap.from_list("s", ["#f6f7fa", BL]))
+    im, P = head(a, H.percent.values, (0, 10), LinearSegmentedColormap.from_list("s", ["#f6f7fa", BL]))
     [
-        a.text(p[0], p[1] - 0.13, s, ha="center", fontsize=5.8, color="white" if v > 11 else INK)
+        a.text(p[0], p[1] - 0.13, s, ha="center", fontsize=5.8, color="white" if v > 8 else INK)
         for p, s, v in zip(P, CH, H.percent)
     ]
     a.set_title("b  Where the evidence lies", loc="left", fontsize=9.5, color=INK, fontweight="bold", x=-0.18)
-    cb = f.colorbar(im, ax=a, shrink=0.62, pad=0.03, ticks=(0, 4, 8, 12))
+    cb = f.colorbar(im, ax=a, shrink=0.62, pad=0.03, ticks=(0, 5, 10))
     cb.outline.set_visible(False)
     cb.set_label("share of the evidence (%)", fontsize=7.5)
     a = f.add_subplot(gb[0])
@@ -196,7 +196,7 @@ def learned():
             a.barh(i + s, v, height=0.3, color=col)
     a.set_yticks(range(5), ["all, ×0.8 or ×1.25", "beta", "alpha", "theta", "delta"])
     a.axvline(0, color="#999999", lw=0.8)
-    a.set_xlim(-1, 1)
+    a.set_xlim(-1.1, 1.1)
     a.set_xlabel("← mimicker    change in score (SD)    epilepsy →")
     a.legend(
         handles=[plt.Rectangle((0, 0), 1, 1, color=OR), plt.Rectangle((0, 0), 1, 1, color=BL)],
@@ -224,7 +224,7 @@ def learned():
         dot(a, r.auc, r.lo, r.hi, i, INK if k == "as recorded" else OR if sig else BL, f"{r.auc:.2f}")
     a.set_yticks(range(len(R)), [l for _, l, _ in R[::-1]])
     a.set_xlim(0.62, 0.79)
-    a.set_xticks([0.65, 0.70, 0.75])
+    a.set_xticks((0.65, 0.7, 0.75))
     a.axvline(T.loc["as recorded", "auc"], color="#cccccc", lw=1, zorder=0)
     a.set_xlabel("AUC of Chiku alone")
     a.legend(
@@ -265,8 +265,8 @@ def external():
     )
     a = f.add_subplot(gs[0])
     R = [
-        ("EEG, full", "Tool's EEG part, whole", BL),
-        ("EEG, quick", "Tool's EEG part, 10 s", BL),
+        ("EEG, full", "System's EEG part, whole", BL),
+        ("EEG, quick", "System's EEG part, 10 s", BL),
         ("Chiku alone", "Chiku alone", BL),
         ("day", "Recording date", OR),
         ("power", "Signal strength", OR),
@@ -280,7 +280,7 @@ def external():
     a.set_xlim(0.42, 0.97)
     a.set_xlabel("AUC in Medicade")
     a.axhline(2.5, color="#dddddd", lw=0.8)
-    clean(a, "a  The tool and simple shortcuts")
+    clean(a, "a  The system and simple shortcuts")
     a = f.add_subplot(gs[1])
     Q_ = [
         ("EEG, full", None, "all patients"),

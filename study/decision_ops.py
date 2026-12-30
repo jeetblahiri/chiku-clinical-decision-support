@@ -113,6 +113,7 @@ if __name__ == "__main__":
         for n, f in (
             ("Chiku 2.5M", "S0"),
             ("Chiku 122K", "T0"),
+            ("untrained 122K", "T0u"),
             ("untrained 2.5M", "S0u"),
             ("band power", "bands"),
         )
@@ -124,4 +125,4 @@ if __name__ == "__main__":
         f"\nall questions {m['q',][0]:.3f}; + each EEG method (fixed weight .5) after 10 s, 30 s, 100 s, 900 s: AUC and gain over questions"
     )
     [print(f"{n:16}", "  ".join(f"{m[n, k][0]:.3f} {g(m[n, k] - m['q',])}" for k in ks)) for n in F]
-    print("Chiku 2.5M minus, at 10 s:", {n: g(m["Chiku 2.5M", 1] - m[n, 1]) for n in F if n != "Chiku 2.5M"})
+    print("Chiku 122K minus, at 10 s:", {n: g(m["Chiku 122K", 1] - m[n, 1]) for n in F if n != "Chiku 122K"})

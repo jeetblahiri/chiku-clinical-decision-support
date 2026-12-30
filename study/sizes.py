@@ -5,6 +5,7 @@ import encoders
 
 RUN = encoders.RUNS
 EX = {
+    "chiku_t2_distill": "s4_distill_t2_w400k_r0",
     "chiku_t3_distill": "s4_distill_t3_w400k_r0",
     "chiku_s_muon": "s5_chiku_s_muon_w800k_r0",
     "chiku_s_adamw": "s5_chiku_s_adamw_w800k_r0",

@@ -28,7 +28,7 @@ def target():
 
 def one(a):
     enc, r = a
-    X = np.load(REPO / f"data/size_{'untrained_' if enc else ''}chiku_s_muon.npz")["X"].astype(float)
+    X = np.load(REPO / f"data/size_{'untrained_' if enc else ''}chiku_t2_distill.npz")["X"].astype(float)
     T = target()
     O = np.full(T.shape, np.nan)
     for f in range(5):

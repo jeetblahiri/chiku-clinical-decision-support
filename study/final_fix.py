@@ -5,7 +5,15 @@ import warnings
 warnings.filterwarnings("ignore")
 from engine2 import *
 
-KS = ["size:chiku_t3_distill", "size:chiku_s_muon", "size:chiku_s_adamw", "size:chiku_m_muon", "panel", "lag"]
+KS = [
+    "size:chiku_t2_distill",
+    "size:chiku_t3_distill",
+    "size:chiku_s_muon",
+    "size:chiku_s_adamw",
+    "size:chiku_m_muon",
+    "panel",
+    "lag",
+]
 if __name__ == "__main__":
     d, _ = everyone()
     y, c = d.y.to_numpy(), d.center.to_numpy().astype(str)
@@ -29,12 +37,12 @@ if __name__ == "__main__":
         for f, (tr, te) in enumerate(FO[r]):
             q = {
                 k: np.mean([ra(y[tr][c[tr] == h], R[k, r, f][0][c[tr] == h]) for h in ("IHBAS", "MAX")])
-                for k in KS[:4]
+                for k in KS[:5]
             }
             b = max(q, key=q.get)
             won[b] = won.get(b, 0) + 1
             a = R[b, r, f][1] / R[b, r, f][0].std()
-            pn = np.mean([R[k, r, f][0] for k in KS[4:]], 0), np.mean([R[k, r, f][1] for k in KS[4:]], 0)
+            pn = np.mean([R[k, r, f][0] for k in KS[5:]], 0), np.mean([R[k, r, f][1] for k in KS[5:]], 0)
             P["larger Chiku, chosen in training"][r, te] = a
             P["background panel"][r, te] = pn[1] / pn[0].std()
             P["larger Chiku + panel"][r, te] = a + pn[1] / pn[0].std()

@@ -1,30 +1,30 @@
  10 s panel                          IHBAS 0.678 MAX 0.667 mean 0.673 [0.636, 0.709]
- 10 s Chiku                          IHBAS 0.706 MAX 0.712 mean 0.709 [0.672, 0.745]
+ 10 s Chiku                          IHBAS 0.692 MAX 0.695 mean 0.694 [0.656, 0.728]
  10 s 8 questions                    IHBAS 0.840 MAX 0.796 mean 0.818 [0.788, 0.847]
  10 s 8 questions + panel            IHBAS 0.861 MAX 0.810 mean 0.836 [0.807, 0.863]
- 10 s 8 questions + Chiku            IHBAS 0.863 MAX 0.820 mean 0.841 [0.814, 0.867]
- 10 s 8 questions + Chiku + panel    IHBAS 0.866 MAX 0.819 mean 0.843 [0.815, 0.868]
+ 10 s 8 questions + Chiku            IHBAS 0.861 MAX 0.819 mean 0.840 [0.812, 0.866]
+ 10 s 8 questions + Chiku + panel    IHBAS 0.863 MAX 0.819 mean 0.841 [0.813, 0.867]
  30 s panel                          IHBAS 0.692 MAX 0.675 mean 0.684 [0.648, 0.720]
- 30 s Chiku                          IHBAS 0.715 MAX 0.706 mean 0.710 [0.674, 0.745]
+ 30 s Chiku                          IHBAS 0.704 MAX 0.689 mean 0.697 [0.661, 0.732]
  30 s 8 questions                    IHBAS 0.840 MAX 0.796 mean 0.818 [0.788, 0.847]
  30 s 8 questions + panel            IHBAS 0.867 MAX 0.812 mean 0.840 [0.811, 0.866]
- 30 s 8 questions + Chiku            IHBAS 0.865 MAX 0.818 mean 0.841 [0.814, 0.868]
- 30 s 8 questions + Chiku + panel    IHBAS 0.870 MAX 0.818 mean 0.844 [0.817, 0.870]
-10 s: Chiku v panel, EEG alone                            IHBAS 0.706 v 0.678  +0.028 [-0.017, +0.073] up in 5/5
-10 s: Chiku v panel, EEG alone                            MAX   0.712 v 0.667  +0.045 [-0.000, +0.089] up in 5/5
-10 s: Chiku v panel, EEG alone                            both  0.709 v 0.673  +0.036 [+0.003, +0.068]
-10 s: 8 questions + Chiku v + panel                       IHBAS 0.863 v 0.861  +0.002 [-0.013, +0.018] up in 4/5
-10 s: 8 questions + Chiku v + panel                       MAX   0.820 v 0.810  +0.009 [-0.008, +0.027] up in 5/5
-10 s: 8 questions + Chiku v + panel                       both  0.841 v 0.836  +0.005 [-0.006, +0.017]
-10 s: Chiku on top of questions + panel                   IHBAS 0.866 v 0.861  +0.005 [-0.006, +0.015] up in 5/5
-10 s: Chiku on top of questions + panel                   MAX   0.819 v 0.810  +0.009 [-0.004, +0.022] up in 5/5
-10 s: Chiku on top of questions + panel                   both  0.843 v 0.836  +0.007 [-0.001, +0.015]
-30 s: Chiku v panel, EEG alone                            IHBAS 0.715 v 0.692  +0.023 [-0.019, +0.067] up in 5/5
-30 s: Chiku v panel, EEG alone                            MAX   0.706 v 0.675  +0.030 [-0.014, +0.074] up in 5/5
-30 s: Chiku v panel, EEG alone                            both  0.710 v 0.684  +0.027 [-0.006, +0.058]
-30 s: 8 questions + Chiku v + panel                       IHBAS 0.865 v 0.867  -0.002 [-0.015, +0.012] up in 2/5
-30 s: 8 questions + Chiku v + panel                       MAX   0.818 v 0.812  +0.006 [-0.011, +0.023] up in 5/5
-30 s: 8 questions + Chiku v + panel                       both  0.841 v 0.840  +0.002 [-0.009, +0.013]
-30 s: Chiku on top of questions + panel                   IHBAS 0.870 v 0.867  +0.003 [-0.006, +0.012] up in 4/5
-30 s: Chiku on top of questions + panel                   MAX   0.818 v 0.812  +0.006 [-0.005, +0.018] up in 5/5
-30 s: Chiku on top of questions + panel                   both  0.844 v 0.840  +0.005 [-0.003, +0.012]
+ 30 s 8 questions + Chiku            IHBAS 0.866 MAX 0.815 mean 0.841 [0.813, 0.867]
+ 30 s 8 questions + Chiku + panel    IHBAS 0.871 MAX 0.816 mean 0.844 [0.817, 0.870]
+10 s: Chiku v panel, EEG alone                            IHBAS 0.692 v 0.678  +0.014 [-0.023, +0.053] up in 5/5
+10 s: Chiku v panel, EEG alone                            MAX   0.695 v 0.667  +0.028 [-0.017, +0.070] up in 5/5
+10 s: Chiku v panel, EEG alone                            both  0.694 v 0.673  +0.021 [-0.007, +0.050]
+10 s: 8 questions + Chiku v + panel                       IHBAS 0.861 v 0.861  -0.000 [-0.012, +0.012] up in 2/5
+10 s: 8 questions + Chiku v + panel                       MAX   0.819 v 0.810  +0.009 [-0.007, +0.024] up in 5/5
+10 s: 8 questions + Chiku v + panel                       both  0.840 v 0.836  +0.004 [-0.006, +0.014]
+10 s: Chiku on top of questions + panel                   IHBAS 0.863 v 0.861  +0.002 [-0.007, +0.010] up in 4/5
+10 s: Chiku on top of questions + panel                   MAX   0.819 v 0.810  +0.008 [-0.003, +0.019] up in 5/5
+10 s: Chiku on top of questions + panel                   both  0.841 v 0.836  +0.005 [-0.002, +0.012]
+30 s: Chiku v panel, EEG alone                            IHBAS 0.704 v 0.692  +0.012 [-0.027, +0.053] up in 4/5
+30 s: Chiku v panel, EEG alone                            MAX   0.689 v 0.675  +0.014 [-0.033, +0.057] up in 5/5
+30 s: Chiku v panel, EEG alone                            both  0.697 v 0.684  +0.013 [-0.017, +0.042]
+30 s: 8 questions + Chiku v + panel                       IHBAS 0.866 v 0.867  -0.001 [-0.012, +0.010] up in 2/5
+30 s: 8 questions + Chiku v + panel                       MAX   0.815 v 0.812  +0.004 [-0.013, +0.019] up in 5/5
+30 s: 8 questions + Chiku v + panel                       both  0.841 v 0.840  +0.001 [-0.009, +0.011]
+30 s: Chiku on top of questions + panel                   IHBAS 0.871 v 0.867  +0.003 [-0.004, +0.011] up in 5/5
+30 s: Chiku on top of questions + panel                   MAX   0.816 v 0.812  +0.005 [-0.006, +0.015] up in 5/5
+30 s: Chiku on top of questions + panel                   both  0.844 v 0.840  +0.004 [-0.003, +0.010]

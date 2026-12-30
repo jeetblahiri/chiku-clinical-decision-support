@@ -1,6 +1,6 @@
 start-up memory MB 272
-2.5M encoder parameters 2506240 all 2616364 file MB 5.37 | one 10-s window, one core, ms 9.2
-122K encoder parameters 122448 all 155964 file MB 0.37 | one 10-s window, one core, ms 2.9
-decision model file KB 119
-files 24 | read and clean s 0.207 (longest 0.339) | Chiku on 10 s 0.010 (longest 0.010) | whole recording, file to features s, one core 0.650 (longest 0.709) | decision s 0.00005
-peak memory MB 1467
+2.5M encoder parameters 2506240 all 2616364 file MB 5.37 | one 10-s window, one core, ms 9.0
+122K encoder parameters 122448 all 155964 file MB 0.37 | one 10-s window, one core, ms 2.6
+decision model file KB 47
+files 24 | read and clean s 0.204 (longest 0.476) | Chiku on 10 s 0.003 (longest 0.007) | whole recording, file to features s, one core 0.403 (longest 0.875) | decision s 0.00005
+peak memory MB 1464

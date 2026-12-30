@@ -5,6 +5,7 @@ import * as ort from "./vendor/ort/ort.wasm.min.mjs";
 
 const here = new URL(".", import.meta.url).href;
 const SIZE = 19 * 3 * 2000;
+const FEATURES = 1920;
 const READ_SECONDS = 1860; // as in chiku_support/signals.py
 let latest = 0;
 
@@ -16,7 +17,7 @@ async function start() {
   ort.env.wasm.wasmPaths = here + "vendor/ort/";
   const [py, model, files] = await Promise.all([
     loadPyodide({ indexURL: here + "vendor/pyodide/", packages: ["numpy", "scipy"] }),
-    fetch(here + "model/chiku_2.5m.onnx").then(body),
+    fetch(here + "model/chiku_122k.onnx").then(body),
     fetch(here + "tool.zip").then(body),
   ]);
   py.unpackArchive(files, "zip", { extractDir: "/tool" });
@@ -65,12 +66,12 @@ async function readEeg(tool, file, turn) {
     if (py.FS.analyzePath(path).exists) py.FS.unlink(path);
   }
   const windows = views.length / SIZE;
-  const rows = new Float32Array(windows * 6400);
+  const rows = new Float32Array(windows * FEATURES);
   for (let i = 0; i < windows; i++) {
     say(`Chiku is reading the recording: ${i + 1} of ${windows}`);
     const input = new ort.Tensor("float32", views.slice(i * SIZE, (i + 1) * SIZE), [1, 19, 3, 2000]);
     const out = await network.run({ views: input });
-    rows.set(out.features.data, i * 6400);
+    rows.set(out.features.data, i * FEATURES);
   }
   say("");
   const info = JSON.parse(bridge.finish(rows));

@@ -213,7 +213,7 @@ if __name__ == "__main__":
         )
         for u, m in enumerate(FE)
     ]
-    A = np.load(D / "feat_S0_hosp.npz")["X"].astype(float)
+    A = np.load(D / "feat_T0_hosp.npz")["X"].astype(float)
     from ridge_ import ridge as rg
 
     for n, (a, b) in {k: J[k] for k in list(J)[-3:]}.items():

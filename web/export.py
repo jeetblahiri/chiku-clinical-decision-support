@@ -21,7 +21,7 @@ class Network(torch.nn.Module):
 
     def __init__(self):
         super().__init__()
-        self.enc = encoder.load("2.5M").enc
+        self.enc = encoder.load("122K").enc
 
     def forward(self, views):
         h = self.enc(views)
@@ -35,14 +35,14 @@ if __name__ == "__main__":
     torch.onnx.export(
         Network().eval(),
         (torch.zeros(1, 19, 3, 2000),),
-        out / "chiku_2.5m.onnx",
+        out / "chiku_122k.onnx",
         input_names=["views"],
         output_names=["features"],
         opset_version=20,
         dynamo=True,
         external_data=False,
     )
-    model = onnx.load(out / "chiku_2.5m.onnx")
+    model = onnx.load(out / "chiku_122k.onnx")
     for item in [
         model,
         model.graph,
@@ -54,6 +54,6 @@ if __name__ == "__main__":
     for item in [*model.graph.input, *model.graph.output, *model.graph.initializer]:
         item.ClearField("metadata_props")
         item.ClearField("doc_string")
-    onnx.save(model, out / "chiku_2.5m.onnx")
+    onnx.save(model, out / "chiku_122k.onnx")
     sites = np.stack([position(c) for c in CH19])
     np.savez(out / "field.npz", harmonics=real_sph(5, sites), degree=degrees(5))

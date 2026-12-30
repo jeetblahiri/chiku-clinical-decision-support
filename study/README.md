@@ -24,10 +24,10 @@ cd study
 | 3. EEG descriptions | `window_embed`, `background`, `panel`, `panel10`, `sizes`, `site_feats_mac`, `sme_embed`, `sme_bands`, `healthy_t0`; *server:* `seq_embed`, `seq_windows`, `seq_short` |
 | 4. Fine-tuning | `finetune`, `finetune2`; *server:* `seq_ft`, `site_ssl`, `site_ft` |
 | 5. Questions and EEG together | `decision`, `decision_min`, `decision_ops`, `decision_trees`, `decision_checks`, `inner23`, `stronger`, `freetext` |
-| 6. The tool | **`fit_tool`** trains the decision model in `../weights`; `clinic`, `complete`, `ablate` test it |
+| 6. The tool | **`fit_tool`** trains the decision model in `../weights`; `clinic`, `complete`, `ablate` test it; `small` compares the two sizes of Chiku |
 | 7. Third centre and people without episodes | `holdout`, `healthy`, `healthy_checks` |
-| 8. Inside the model | `learned`, `brain_types`, `perturb_prep`, `perturb_gpu` *(server)*, `perturb` |
-| 9. Paper | `speed`, `paper_numbers`, `paper_tables`, `tuning_table`, `figures5`; smallest model: `stats`, `tables` |
+| 8. Inside the model | `published`, `learned`, `brain_types`, `perturb_run`, `perturb` |
+| 9. Paper | `speed`, `paper_numbers`, `paper_tables`, `tuning_table`, `figures5`; steps of adaptation: `stats`, `tables` |
 
 The other files are shared by these: `settings`, `common`, `encoders`, `ridge_` (balanced logistic readout), `seq_core`, `site_eval` (within-hospital AUC and bootstrap), `texts`, `aggregate`, `engine2`, `final_fix`, `final_choice`, `pooled`, `compare2`, `drug_*`, `figures`, `figures3`.
 
@@ -44,4 +44,4 @@ The other files are shared by these: `settings`, `common`, `encoders`, `ridge_` 
 
 ## Names used in the scripts
 
-`IHBAS` is hospital "0" and `MAX` is hospital "1". `y` is 1 for epilepsy and 0 for a mimicker. `S0` is the 2.5M Chiku, `T0` the 122K one, and `lag` the phase coupling between sites. `FO` holds five partitions of the patients into five folds, and `K` marks the 1,058 patients kept after repeats are removed.
+`IHBAS` is hospital "0" and `MAX` is hospital "1". `y` is 1 for epilepsy and 0 for a mimicker. `T0` is the 122K Chiku of the tool, `S0` the 2.5M one, and `lag` the phase coupling between sites. `FO` holds five partitions of the patients into five folds, and `K` marks the 1,058 patients kept after repeats are removed.

@@ -74,7 +74,7 @@ def cell_(a):
         "Chiku 2.5M": ["Chiku 2.5M"],
         "Chiku 122K": ["Chiku 122K"],
         "panel": ["panel", "connectivity"],
-        "Chiku + panel": ["Chiku 2.5M", "panel", "connectivity"],
+        "Chiku + panel": ["Chiku 122K", "panel", "connectivity"],
     }.items():
         A, B = (np.stack([O[k, m][q] for k in ks for m in range(3)], 1) for q in (0, 1))
         for nn, (P, T) in {
@@ -89,7 +89,7 @@ def cell_(a):
     t1 = tr[L[tr] != 2]
     Y = (L == 0).astype(int)
     for nn, t in (("patients only", t1), ("patients + healthy", tr)):
-        o["train: " + nn] = np.stack([sum(rd(X[k], Y, t, te, r) for k in ("Chiku 2.5M", "panel"))] * 3, 1)
+        o["train: " + nn] = np.stack([sum(rd(X[k], Y, t, te, r) for k in ("Chiku 122K", "panel"))] * 3, 1)
     return r, te, o
 
 

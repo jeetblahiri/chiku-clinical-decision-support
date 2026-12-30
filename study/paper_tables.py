@@ -1,6 +1,6 @@
 """Tables of the final paper from the result files. python paper_tables.py -> tables/*.tex"""
 
-import json, pickle, numpy as np, pandas as pd
+import json, os, pickle, numpy as np, pandas as pd
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -31,14 +31,14 @@ N = (
     ("8 answers only", "Eight answers alone"),
     ("Chiku alone, 10 s", "Chiku alone, ten seconds"),
     ("Chiku alone, whole", "Chiku alone, whole recording"),
-    ("tool, 10 s", "\\textbf{Tool, ten seconds of EEG}"),
-    ("tool, whole recording", "\\textbf{Tool, whole recording}"),
+    ("tool, 10 s", "\\textbf{System, ten seconds of EEG}"),
+    ("tool, whole recording", "\\textbf{System, whole recording}"),
 )
 A = B["all patients"]
 w(
     "main",
     "lccc",
-    "System & IHBAS & MAX & Mean of both",
+    "Information used & IHBAS & MAX & Mean of both",
     [f"{l} & {ci(A[k][:, 0])} & {ci(A[k][:, 1])} & {ci(A[k].mean(1))}" for k, l in N],
 )
 G = (
@@ -58,7 +58,7 @@ nn = {
 w(
     "groups",
     "lcccc",
-    "Group & Epilepsy / mimickers & Eight answers & Tool, whole recording & Gain from EEG",
+    "Group & Epilepsy / mimickers & Eight answers & System, whole recording & Gain from EEG",
     [
         f"{l} & {nn[k][0]} / {nn[k][1]} & {ci(B[k]['8 answers only'].mean(1))} & {ci(B[k]['tool, whole recording'].mean(1))} & {dci((B[k]['tool, whole recording'] - B[k]['8 answers only']).mean(1))}"
         for k, l in G
@@ -105,8 +105,8 @@ J += [f"{l} & {f_(g('8-question form without', q))}" for q, l in Q8]
 J += ["\\midrule \\multicolumn{3}{@{}l}{\\emph{All questions, one EEG description added}} \\\\"]
 EE = (
     ("panel", "Background panel"),
-    ("Chiku 2.5M", "Chiku, 2.5 million parameters"),
     ("Chiku 122K", "Chiku, 122 thousand parameters"),
+    ("Chiku 2.5M", "Chiku, 2.5 million parameters"),
     ("band power", "Band power"),
     ("SME", "SME"),
 )
@@ -137,5 +137,40 @@ w(
         " & Mimicker & 124 & 40 (29--53) & 71/124 & 56 & 3/109 & 84",
     ],
 )
-for n in ("main", "groups", "outcomes"):
+PB = pd.read_csv(REPO / "results/published.csv").set_index(["kind", "model"])
+PM = (
+    ("chiku mean", "Chiku, average output", "0.12"),
+    ("chiku", "Chiku, readout of the system", "0.12"),
+    ("chiku 2.5M", "Larger Chiku, average output", "2.5"),
+    ("pratibha2", "PRATIBHA-2~\\citep{kulkarni2026manas2}", "92.8"),
+    ("axon", "AXON~\\citep{jain2026axon}", "118.6"),
+    ("eegpt", "EEGPT~\\citep{wang2024eegpt}", "25.3"),
+    ("labram", "LaBraM~\\citep{jiang2024labram}", "5.8"),
+    ("reve", "REVE~\\citep{elouahidi2025reve}", "69.2"),
+    ("codebrain", "CodeBrain~\\citep{ma2026codebrain}", "15.2"),
+    ("cbramod", "CBraMod~\\citep{wang2025cbramod}", "4.9"),
+    ("eegdino", "EEG-DINO~\\citep{wang2025eegdino}", "4.4"),
+    ("luna", "LUNA~\\citep{doner2025luna}", "6.6"),
+    ("biot", "BIOT~\\citep{yang2023biot}", "3.2"),
+)
+
+
+def pc(k, m):
+    r = PB.loc[(k, m)]
+    return f"{r['mean']:.3f} ({r.lo:.3f}--{r.hi:.3f}) & " + (
+        "Reference"
+        if m == "chiku mean"
+        else f"{sg(-r['chiku mean minus'])} ({lo_(-r['chiku mean hi'])} to {lo_(-r['chiku mean lo'])})"
+    )
+
+
+PR = [f"{l} & {n} & {pc('eeg', m)} & {pc('with', m)}" for m, l, n in PM]
+PR.insert(3, "\\midrule")
+w(
+    "published",
+    "lrcccc",
+    " & Parameters & \\multicolumn{2}{c}{EEG alone} & \\multicolumn{2}{c}{With the eight answers} \\\\ \\cmidrule(lr){3-4}\\cmidrule(l){5-6} Model & (millions) & AUC & Difference & AUC & Difference",
+    PR,
+)
+for n in ("main", "groups", "outcomes", "published"):
     print(open(T / f"{n}.tex").read())

@@ -39,7 +39,7 @@ T = {
     "8 answers only": S_["8 questions"],
     "Chiku alone, 10 s": ch(1),
     "Chiku alone, whole": pickle.load(open(REPO / "data/private/ablate.pkl", "rb"))[
-        "EEG part alone", "Chiku 2.5M"
+        "EEG part alone", "Chiku 122K"
     ],
 }
 

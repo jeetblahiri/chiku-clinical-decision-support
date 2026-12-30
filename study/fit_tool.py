@@ -106,11 +106,11 @@ def fit(X, F, y, c, seed=0):
 
 def blocks():
     return dict(
-        chiku=np.load(REPO / "data/size_chiku_s_muon.npz")["X"],
+        chiku=np.load(REPO / "data/size_chiku_t2_distill.npz")["X"],
         panel=PN["panel"][ii],
         lag=PN["lag"][ii],
-        whole=np.load(REPO / "data/site/feat_S0_hosp.npz")["X"],
-        first=np.load(REPO / "data/private/first_window.npy"),
+        whole=np.load(REPO / "data/site/feat_T0_hosp.npz")["X"],
+        first=np.load(REPO / "data/private/first_window_T0.npy"),
     )
 
 
@@ -130,7 +130,7 @@ def job(a):
 
 
 def first():
-    f = REPO / "data/private/first_window.npy"
+    f = REPO / "data/private/first_window_T0.npy"
     if not f.exists():
         H = np.load(S / "hosp.npy", mmap_mode="r")
         M = np.load(S / "hosp_meta.npz")["mask"]

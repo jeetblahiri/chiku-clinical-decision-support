@@ -2,16 +2,16 @@ recordings 98 refused []
 patients {0: 48, 1: 36} same name [1, 1]
 
 PRIMARY SET {0: 48, 1: 34}
-  EEG, full              0.779 [0.673, 0.876]
-  EEG, quick             0.759 [0.650, 0.858]
-  Chiku alone            0.729 [0.610, 0.841]
+  EEG, full              0.780 [0.673, 0.873]
+  EEG, quick             0.691 [0.583, 0.801]
+  Chiku alone            0.710 [0.593, 0.821]
   panel alone            0.730 [0.608, 0.837]
   connectivity alone     0.692 [0.570, 0.805]
 
 with the two same-name patients {0: 48, 1: 36}
-  EEG, full              0.768 [0.660, 0.869]
-  EEG, quick             0.748 [0.640, 0.847]
-  Chiku alone            0.725 [0.609, 0.835]
+  EEG, full              0.769 [0.660, 0.869]
+  EEG, quick             0.674 [0.551, 0.785]
+  Chiku alone            0.714 [0.593, 0.821]
   panel alone            0.717 [0.596, 0.826]
   connectivity alone     0.666 [0.541, 0.785]
 
@@ -23,32 +23,32 @@ SHORTCUTS alone (high = epilepsy)
   hour                   0.511 [0.384, 0.642]
   day                    0.774 [0.659, 0.876]
   sex                    0.613 [0.505, 0.713]
-rank correlation of EEG, full with {'power': 0.81, 'theta': 0.39, 'length': 0.03, 'clean': -0.0, 'day': 0.4}
-  pairs of similar power   EEG, full    0.675 [0.530, 0.795] pairs 416
-  pairs of similar power   EEG, quick   0.700 [0.548, 0.822] pairs 416
-  pairs of similar power   Chiku alone  0.668 [0.524, 0.799] pairs 416
+rank correlation of EEG, full with {'power': 0.72, 'theta': 0.42, 'length': 0.05, 'clean': 0.05, 'day': 0.39}
+  pairs of similar power   EEG, full    0.716 [0.579, 0.828] pairs 416
+  pairs of similar power   EEG, quick   0.642 [0.495, 0.768] pairs 416
+  pairs of similar power   Chiku alone  0.709 [0.586, 0.832] pairs 416
   pairs of similar power   panel alone  0.601 [0.454, 0.738] pairs 416
-  pairs of similar length  EEG, full    0.807 [0.687, 0.896] pairs 1102
-  pairs of similar length  EEG, quick   0.788 [0.649, 0.889] pairs 1102
-  pairs of similar length  Chiku alone  0.754 [0.616, 0.860] pairs 1102
+  pairs of similar length  EEG, full    0.804 [0.676, 0.898] pairs 1102
+  pairs of similar length  EEG, quick   0.691 [0.536, 0.810] pairs 1102
+  pairs of similar length  Chiku alone  0.707 [0.567, 0.826] pairs 1102
   pairs of similar length  panel alone  0.781 [0.648, 0.884] pairs 1102
-  pairs of similar day     EEG, full    0.621 [0.444, 0.783] pairs 493
-  pairs of similar day     EEG, quick   0.675 [0.512, 0.809] pairs 493
-  pairs of similar day     Chiku alone  0.641 [0.465, 0.800] pairs 493
+  pairs of similar day     EEG, full    0.609 [0.432, 0.768] pairs 493
+  pairs of similar day     EEG, quick   0.688 [0.506, 0.833] pairs 493
+  pairs of similar day     Chiku alone  0.669 [0.503, 0.813] pairs 493
   pairs of similar day     panel alone  0.572 [0.386, 0.752] pairs 493
 
 CUT-OFFS, EEG only (all answers not known)
   full  IHBAS settings, unchanged  {'epilepsy': '1.00 of patients, 0.41 epilepsy', 'unclear': '0.00 of patients, 0.00 epilepsy', 'away': '0.00 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.00
-  full  IHBAS settings, own centre {'epilepsy': '0.48 of patients, 0.59 epilepsy', 'unclear': '0.51 of patients, 0.26 epilepsy', 'away': '0.01 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.06
+  full  IHBAS settings, own centre {'epilepsy': '0.46 of patients, 0.63 epilepsy', 'unclear': '0.52 of patients, 0.23 epilepsy', 'away': '0.01 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.07
   full  MAX   settings, unchanged  {'epilepsy': '1.00 of patients, 0.41 epilepsy', 'unclear': '0.00 of patients, 0.00 epilepsy', 'away': '0.00 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.00
-  full  MAX   settings, own centre {'epilepsy': '0.41 of patients, 0.68 epilepsy', 'unclear': '0.40 of patients, 0.24 epilepsy', 'away': '0.18 of patients, 0.20 epilepsy'} | answered: sens 0.88 spec 0.52
-  quick IHBAS settings, unchanged  {'epilepsy': '0.87 of patients, 0.48 epilepsy', 'unclear': '0.13 of patients, 0.00 epilepsy', 'away': '0.00 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.00
-  quick IHBAS settings, own centre {'epilepsy': '0.44 of patients, 0.64 epilepsy', 'unclear': '0.54 of patients, 0.25 epilepsy', 'away': '0.02 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.13
-  quick MAX   settings, unchanged  {'epilepsy': '0.84 of patients, 0.46 epilepsy', 'unclear': '0.16 of patients, 0.15 epilepsy', 'away': '0.00 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.00
-  quick MAX   settings, own centre {'epilepsy': '0.30 of patients, 0.72 epilepsy', 'unclear': '0.62 of patients, 0.31 epilepsy', 'away': '0.07 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.46
+  full  MAX   settings, own centre {'epilepsy': '0.43 of patients, 0.63 epilepsy', 'unclear': '0.48 of patients, 0.31 epilepsy', 'away': '0.10 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.38
+  quick IHBAS settings, unchanged  {'epilepsy': '1.00 of patients, 0.41 epilepsy', 'unclear': '0.00 of patients, 0.00 epilepsy', 'away': '0.00 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.00
+  quick IHBAS settings, own centre {'epilepsy': '0.40 of patients, 0.61 epilepsy', 'unclear': '0.60 of patients, 0.29 epilepsy', 'away': '0.00 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.00
+  quick MAX   settings, unchanged  {'epilepsy': '1.00 of patients, 0.41 epilepsy', 'unclear': '0.00 of patients, 0.00 epilepsy', 'away': '0.00 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.00
+  quick MAX   settings, own centre {'epilepsy': '0.21 of patients, 0.53 epilepsy', 'unclear': '0.78 of patients, 0.39 epilepsy', 'away': '0.01 of patients, 0.00 epilepsy'} | answered: sens 1.00 spec 0.11
 
 ADDED AFTER SEEING THE DATE RESULT (not planned): does the score drift with date inside one diagnosis?
-  epilepsy  n 34 rank correlation with date: score +0.55, power +0.57
-  mimickers n 48 rank correlation with date: score -0.04, power +0.09
-  log-odds per SD of the score, beside day: +0.93 [+0.32, +1.73]
-  log-odds per SD of the score, beside power: +1.12 [+0.44, +2.07]
+  epilepsy  n 34 rank correlation with date: score +0.53, power +0.57
+  mimickers n 48 rank correlation with date: score -0.05, power +0.09
+  log-odds per SD of the score, beside day: +1.01 [+0.35, +1.86]
+  log-odds per SD of the score, beside power: +1.06 [+0.45, +1.99]

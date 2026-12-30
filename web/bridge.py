@@ -21,7 +21,7 @@ def read(path):
 def finish(rows):
     """Take the output of the network for those windows and keep the features of the recording."""
     global waiting, recording
-    rows = np.asarray(rows, np.float32).reshape(-1, 6400)
+    rows = np.asarray(rows, np.float32).reshape(-1, 1920)
     found, shown, info = waiting
     found["chiku"], found["first"] = rows[:-1].mean(0), rows[-1]
     recording, waiting = (found, shown, info), None

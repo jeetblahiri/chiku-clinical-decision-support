@@ -13,15 +13,15 @@ CHECKPOINTS = {"2.5M": "chiku_2.5m.pt", "122K": "chiku_122k.pt"}
 
 
 @lru_cache(maxsize=None)
-def load(name="2.5M"):
-    """Return the pretrained encoder in evaluation mode. The decision model needs the 2.5M version."""
+def load(name="122K"):
+    """Return the pretrained encoder in evaluation mode. The decision model needs the 122K version."""
     saved = torch.load(WEIGHTS / CHECKPOINTS[name], map_location="cpu", weights_only=True)
     model = build(saved["arch"], saved["size"], **saved["kw"])
     model.load_state_dict(saved["state"], strict=True)
     return model.float().eval()
 
 
-def embed(windows, mask, name="2.5M"):
+def embed(windows, mask, name="122K"):
     """Features of ten-second windows.
 
     windows: [n, 19, 2000] in microvolts at 200 Hz, sites in the order of ``edf.CH``.

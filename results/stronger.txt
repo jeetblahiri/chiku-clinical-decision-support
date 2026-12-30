@@ -1,14 +1,14 @@
 all EEG        linear                   IHBAS 0.889 MAX 0.829 mean 0.859 [0.833, 0.883]
 all EEG        curves and products      IHBAS 0.878 MAX 0.835 mean 0.856 [0.830, 0.882]
 all EEG        kernel                   IHBAS 0.882 MAX 0.826 mean 0.854 [0.826, 0.879]
-all EEG        trees                    IHBAS 0.861 MAX 0.816 mean 0.839 [0.811, 0.865]
+all EEG        trees                    IHBAS 0.861 MAX 0.815 mean 0.838 [0.811, 0.864]
 all EEG        average of four          IHBAS 0.883 MAX 0.831 mean 0.857 [0.831, 0.882]
 all EEG        picked on inner folds    IHBAS 0.884 MAX 0.829 mean 0.856 [0.830, 0.881]
-Chiku + panel  linear                   IHBAS 0.888 MAX 0.832 mean 0.860 [0.834, 0.885]
-Chiku + panel  curves and products      IHBAS 0.881 MAX 0.839 mean 0.860 [0.835, 0.885]
-Chiku + panel  kernel                   IHBAS 0.886 MAX 0.830 mean 0.858 [0.830, 0.882]
-Chiku + panel  trees                    IHBAS 0.866 MAX 0.821 mean 0.844 [0.817, 0.869]
-Chiku + panel  average of four          IHBAS 0.886 MAX 0.836 mean 0.861 [0.835, 0.885]
+Chiku + panel  linear                   IHBAS 0.889 MAX 0.830 mean 0.860 [0.834, 0.884]
+Chiku + panel  curves and products      IHBAS 0.882 MAX 0.838 mean 0.860 [0.834, 0.885]
+Chiku + panel  kernel                   IHBAS 0.886 MAX 0.829 mean 0.857 [0.830, 0.882]
+Chiku + panel  trees                    IHBAS 0.867 MAX 0.819 mean 0.843 [0.817, 0.868]
+Chiku + panel  average of four          IHBAS 0.887 MAX 0.834 mean 0.860 [0.834, 0.885]
 questions      linear                   IHBAS 0.851 MAX 0.803 mean 0.827 [0.798, 0.854]
 questions      curves and products      IHBAS 0.847 MAX 0.813 mean 0.830 [0.801, 0.858]
 questions      kernel                   IHBAS 0.848 MAX 0.800 mean 0.824 [0.793, 0.852]
@@ -24,13 +24,13 @@ shuffled       curves and products      IHBAS 0.503 MAX 0.529 mean 0.516 [0.498,
 shuffled       kernel                   IHBAS 0.500 MAX 0.505 mean 0.502 [0.484, 0.522]
 shuffled       trees                    IHBAS 0.470 MAX 0.516 mean 0.493 [0.475, 0.511]
 shuffled       average of four          IHBAS 0.492 MAX 0.519 mean 0.506 [0.487, 0.524]
-PRIMARY: average of four, all EEG v linear model               IHBAS 0.883 v 0.874  +0.009 [-0.000, +0.018] up in 5/5
-PRIMARY: average of four, all EEG v linear model               MAX   0.831 v 0.833  -0.003 [-0.016, +0.012] up in 1/5
-PRIMARY: average of four, all EEG v linear model               both  0.857 v 0.854  +0.003 [-0.005, +0.011]
-average of four, Chiku + panel v linear model                  IHBAS 0.886 v 0.874  +0.012 [+0.005, +0.018] up in 5/5
-average of four, Chiku + panel v linear model                  MAX   0.836 v 0.833  +0.003 [-0.008, +0.013] up in 5/5
-average of four, Chiku + panel v linear model                  both  0.861 v 0.854  +0.007 [+0.001, +0.013]
+PRIMARY: average of four, all EEG v linear model               IHBAS 0.883 v 0.874  +0.009 [-0.001, +0.019] up in 5/5
+PRIMARY: average of four, all EEG v linear model               MAX   0.831 v 0.831  -0.001 [-0.016, +0.014] up in 2/5
+PRIMARY: average of four, all EEG v linear model               both  0.857 v 0.853  +0.004 [-0.005, +0.013]
+average of four, Chiku + panel v linear model                  IHBAS 0.887 v 0.874  +0.012 [+0.006, +0.019] up in 5/5
+average of four, Chiku + panel v linear model                  MAX   0.834 v 0.831  +0.002 [-0.008, +0.012] up in 4/5
+average of four, Chiku + panel v linear model                  both  0.860 v 0.853  +0.007 [+0.001, +0.013]
 EEG gain over questions, average of four                  IHBAS 0.883 v 0.851  +0.032 [+0.009, +0.055] up in 5/5
 EEG gain over questions, average of four                  MAX   0.831 v 0.809  +0.022 [-0.007, +0.051] up in 5/5
 EEG gain over questions, average of four                  both  0.857 v 0.830  +0.027 [+0.009, +0.047]
-42 s
+69 s

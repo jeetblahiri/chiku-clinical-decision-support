@@ -6,7 +6,7 @@ from sklearn.svm import SVC
 from sklearn.ensemble import ExtraTreesClassifier, HistGradientBoostingClassifier as GB
 
 I2 = pickle.load(open(REPO / "data/private/inner23.pkl", "rb"))
-SZ = ("t3_distill", "s_muon", "s_adamw", "m_muon")
+SZ = ("t3_distill", "s_adamw", "m_muon")
 DRAWS = 5
 
 
@@ -25,9 +25,9 @@ def parts_eeg(r, f, tr, te):
         B.append(v[te] / s)
         N.append(n)
 
+    add("Chiku 122K", [IN["size:chiku_t2_distill", r, f]])
     add("Chiku 2.5M", [IN["size:chiku_s_muon", r, f]])
-    add("Chiku 122K", [IN["size:chiku_t3_distill", r, f]])
-    add("other Chiku sizes", [IN[f"size:chiku_{k}", r, f] for k in SZ[2:]])
+    add("other Chiku sizes", [IN[f"size:chiku_{k}", r, f] for k in SZ])
     add("panel", [IN["panel", r, f]])
     add("connectivity", [IN["lag", r, f]])
     add("SME", [I2["SME", r, f]])

@@ -92,16 +92,16 @@ JME v other generalised  n 66 v 556
    steadiness over time                       mean -0.20 SD, strongest O2 -0.33, 1/19 sites
 
 what Chiku's score follows inside each group (rank correlation, sites averaged)
-   total power                                epi IHBAS +0.73  epi MAX +0.71  mim IHBAS +0.61  mim MAX +0.43
-   delta                                      epi IHBAS +0.11  epi MAX +0.10  mim IHBAS -0.13  mim MAX +0.00
-   theta                                      epi IHBAS +0.56  epi MAX +0.54  mim IHBAS +0.16  mim MAX +0.31
-   alpha                                      epi IHBAS -0.22  epi MAX -0.18  mim IHBAS +0.13  mim MAX -0.02
-   beta                                       epi IHBAS -0.48  epi MAX -0.47  mim IHBAS -0.23  mim MAX -0.38
-   slowing (theta + delta over alpha + beta)  epi IHBAS +0.40  epi MAX +0.34  mim IHBAS -0.03  mim MAX +0.20
-   main rhythm frequency                      epi IHBAS -0.51  epi MAX -0.46  mim IHBAS -0.09  mim MAX -0.27
-   theta synchrony                            epi IHBAS +0.51  epi MAX +0.44  mim IHBAS +0.33  mim MAX +0.35
-   alpha synchrony                            epi IHBAS -0.05  epi MAX -0.05  mim IHBAS +0.08  mim MAX +0.03
-   steadiness over time                       epi IHBAS -0.05  epi MAX +0.04  mim IHBAS -0.00  mim MAX +0.12
-Chiku tells Focal (all) v generalised    AUC 0.498 [0.451, 0.546]
-Chiku tells Focal left v focal right     AUC 0.535 [0.445, 0.621]
-Chiku tells JME v other generalised      AUC 0.625 [0.557, 0.695]
+   total power                                epi IHBAS +0.73  epi MAX +0.68  mim IHBAS +0.60  mim MAX +0.40
+   delta                                      epi IHBAS +0.20  epi MAX +0.13  mim IHBAS +0.02  mim MAX +0.09
+   theta                                      epi IHBAS +0.67  epi MAX +0.59  mim IHBAS +0.30  mim MAX +0.38
+   alpha                                      epi IHBAS -0.31  epi MAX -0.22  mim IHBAS +0.01  mim MAX -0.07
+   beta                                       epi IHBAS -0.52  epi MAX -0.45  mim IHBAS -0.26  mim MAX -0.45
+   slowing (theta + delta over alpha + beta)  epi IHBAS +0.51  epi MAX +0.38  mim IHBAS +0.13  mim MAX +0.30
+   main rhythm frequency                      epi IHBAS -0.62  epi MAX -0.52  mim IHBAS -0.22  mim MAX -0.37
+   theta synchrony                            epi IHBAS +0.57  epi MAX +0.43  mim IHBAS +0.35  mim MAX +0.35
+   alpha synchrony                            epi IHBAS -0.08  epi MAX -0.07  mim IHBAS -0.00  mim MAX +0.00
+   steadiness over time                       epi IHBAS -0.02  epi MAX +0.02  mim IHBAS +0.10  mim MAX +0.09
+Chiku tells Focal (all) v generalised    AUC 0.502 [0.460, 0.545]
+Chiku tells Focal left v focal right     AUC 0.538 [0.449, 0.628]
+Chiku tells JME v other generalised      AUC 0.565 [0.498, 0.625]

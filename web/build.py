@@ -104,6 +104,6 @@ if __name__ == "__main__":
     runtimes()
     for name in ("web.js", "worker.js"):
         shutil.copy2(WEB / name, SITE)
-    shutil.copy2(WEB / "model/chiku_2.5m.onnx", SITE / "model")
+    shutil.copy2(WEB / "model/chiku_122k.onnx", SITE / "model")
     size = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file())
     print(f"_site is ready, {size / 1e6:.0f} MB")

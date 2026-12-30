@@ -61,6 +61,7 @@ def job3(a):
     ):
         o[n] = stack([q] + P, y, tr, te)[1]
     l = questions(X, y, tr, te, r)
+    e = eeg(r, f, tr, te, 90, LARGE)
     s, _, w = stack([l[:2], e[:2], e[2:]], y, tr, te)
     z = lambda v: sum(np.where(c[te] == h, (v - v[c[te] == h].mean()) / v[c[te] == h].std(), 0) for h in "01")
     o["linear: + fine-tuned Chiku + panel"] = w[0] * z(l[1]) + w[1] * z(T4[r][te]) + w[2] * z(e[3])

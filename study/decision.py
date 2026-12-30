@@ -13,8 +13,10 @@ from ridge_ import balance
 
 Q = pickle.load(open(REPO / "data/private/questions.pkl", "rb"))
 QN = Q["names"]
-WS = np.load(S / "ws_S0.npz")
+WS = np.load(S / "ws_T0.npz")
 OUT, INN = WS["outer"], WS["inner"]
+WL = np.load(S / "ws_S0.npz")
+LARGE = WL["inner"], WL["outer"]
 IN = pickle.load(open(REPO / "results/final_fix_inner.pkl", "rb"))
 CS = (0.003, 0.01, 0.03, 0.1, 0.3)
 
@@ -64,9 +66,10 @@ def questions(X, Y, tr, te, r, cs=CS):
     return T[C] / s, m.decision_function(B) / s, m.coef_[0]
 
 
-def eeg(r, f, tr, te, k=90):
-    """Chiku 2.5M from the first k windows and the background panel: inner scores for training, outer for test"""
-    a, b = INN[r, f][tr, :k].astype(float).mean(1), OUT[r, f][te, :k].astype(float).mean(1)
+def eeg(r, f, tr, te, k=90, W=None):
+    """Chiku 122K (or W, the 2.5M one) from the first k windows and the background panel: inner scores for training, outer for test"""
+    I_, O_ = W or (INN, OUT)
+    a, b = I_[r, f][tr, :k].astype(float).mean(1), O_[r, f][te, :k].astype(float).mean(1)
     q = np.flatnonzero(FO[r] != f), np.flatnonzero(FO[r] == f)
     u, v = [np.zeros(len(y)) for _ in "ab"]
     for n in ("panel", "lag"):
